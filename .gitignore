@@ -13,7 +13,6 @@ build/
 # Python environments
 venv/
 .venv/
-langflow-env/
 __pycache__/
 *.pyc
 
