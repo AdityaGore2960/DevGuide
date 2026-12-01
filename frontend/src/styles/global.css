@@ -1,0 +1,181 @@
+:root {
+  --color-primary: #2563EB;
+  --color-background: #F8FAFC;
+  --color-card: #FFFFFF;
+  --color-text: #1E293B;
+  --color-border: #E2E8F0;
+  --color-muted: #64748B;
+  --color-text-secondary: #475569;
+  --color-code-bg: #0F172A;
+  --color-code-header: #1E293B;
+  --color-code-text: #F8FAFC;
+  --color-btn-text: #FFFFFF;
+  --color-danger: #DC2626;
+  --color-success: #15803D;
+  --color-badge-bg: #DBEAFE;
+  --color-bookmark-bg: #FEF3C7;
+  --color-bookmark-border: #F59E0B;
+  --color-bookmark-text: #92400E;
+  --code-keyword: #93C5FD;
+  --code-string: #86EFAC;
+  --code-number: #FCD34D;
+  --code-comment: #94A3B8;
+  --code-function: #C4B5FD;
+}
+
+[data-theme="dark"] {
+  --color-primary: #60A5FA;
+  --color-background: #0F172A;
+  --color-card: #1E293B;
+  --color-text: #E2E8F0;
+  --color-border: #334155;
+  --color-muted: #94A3B8;
+  --color-text-secondary: #CBD5E1;
+  --color-code-bg: #020617;
+  --color-code-header: #0F172A;
+  --color-code-text: #E2E8F0;
+  --color-btn-text: #0F172A;
+  --color-danger: #F87171;
+  --color-success: #4ADE80;
+  --color-badge-bg: #1E3A8A;
+  --color-bookmark-bg: #451A03;
+  --color-bookmark-border: #D97706;
+  --color-bookmark-text: #FDE68A;
+  --code-keyword: #93C5FD;
+  --code-string: #86EFAC;
+  --code-number: #FCD34D;
+  --code-comment: #94A3B8;
+  --code-function: #C4B5FD;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-size: 18px;
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.app-layout {
+  display: flex;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.card {
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 20px;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.doc-card {
+  display: block;
+  background-color: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: 20px;
+  color: var(--color-text);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.doc-card:hover {
+  border-color: var(--color-primary);
+  text-decoration: none;
+}
+
+.btn {
+  background-color: var(--color-primary);
+  color: var(--color-btn-text);
+  border: none;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.error-text {
+  color: var(--color-danger);
+  margin-top: 12px;
+}
+
+.loading-text {
+  color: var(--color-muted);
+  margin-top: 12px;
+}
+
+.auth-card {
+  max-width: 440px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 16px;
+}
+
+.form-label {
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.form-input {
+  padding: 10px 12px;
+  font-size: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  color: var(--color-text);
+  background-color: var(--color-card);
+}
+
+@media (max-width: 768px) {
+  .app-layout {
+    flex-direction: column;
+  }
+}

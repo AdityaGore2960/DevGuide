@@ -1,0 +1,13 @@
+.progress-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.progress-category-title {
+  font-size: 20px;
+  text-transform: capitalize;
+  margin-bottom: 6px;
+}
+

@@ -1,0 +1,35 @@
+.home-hero {
+  margin-bottom: 24px;
+}
+
+.home-hero h1 {
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.home-hero p {
+  color: var(--color-text-secondary);
+}
+
+.category-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.category-card {
+  flex: 1 1 220px;
+  text-transform: capitalize;
+}
+
+.category-card h3 {
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.category-card p {
+  font-size: 16px;
+  color: var(--color-muted);
+}
+

@@ -1,0 +1,33 @@
+.category-header {
+  font-size: 28px;
+  margin-bottom: 16px;
+  text-transform: capitalize;
+}
+
+.doc-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.doc-list-title {
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: 6px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.doc-completed-tick {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.doc-list-summary {
+  color: var(--color-text-secondary);
+  font-size: 16px;
+}
+

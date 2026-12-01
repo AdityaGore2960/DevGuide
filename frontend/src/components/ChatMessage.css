@@ -1,0 +1,30 @@
+.chat-msg {
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  line-height: 1.5;
+  max-width: 92%;
+  word-wrap: break-word;
+}
+
+.chat-msg-user {
+  align-self: flex-end;
+  background-color: var(--color-primary);
+  color: var(--color-btn-text);
+}
+
+.chat-msg-assistant {
+  align-self: flex-start;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.chat-msg-text {
+  margin-bottom: 6px;
+}
+
+.chat-msg-text:last-child {
+  margin-bottom: 0;
+}
+

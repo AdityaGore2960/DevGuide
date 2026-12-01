@@ -1,0 +1,21 @@
+.bookmarks-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.bookmark-card-title {
+  font-size: 20px;
+  color: var(--color-primary);
+  margin-bottom: 4px;
+}
+
+.bookmark-card-category {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+

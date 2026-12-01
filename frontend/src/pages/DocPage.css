@@ -1,0 +1,120 @@
+.doc-title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.doc-user-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.complete-btn {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.complete-btn.completed {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-btn-text);
+}
+
+.bookmark-btn {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.bookmark-btn.bookmarked {
+  background-color: var(--color-bookmark-bg);
+  border-color: var(--color-bookmark-border);
+  color: var(--color-bookmark-text);
+}
+
+.bookmark-hint {
+  font-size: 14px;
+  color: var(--color-muted);
+}
+
+.doc-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.doc-category-tag {
+  display: inline-block;
+  background-color: var(--color-badge-bg);
+  color: var(--color-primary);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.doc-summary {
+  font-size: 20px;
+  color: var(--color-text-secondary);
+  margin-top: 12px;
+}
+
+.doc-section h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.example-item {
+  margin-top: 16px;
+}
+
+.example-item h3 {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.example-output {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 15px;
+}
+
+.mistakes-list {
+  padding-left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.related-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.related-link {
+  background-color: var(--color-background);
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-weight: 500;
+}
+
