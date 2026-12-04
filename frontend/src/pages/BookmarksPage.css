@@ -1,3 +1,6 @@
+/* =========================================================
+   BOOKMARKS PAGE
+   ========================================================= */
 .bookmarks-list {
   display: flex;
   flex-direction: column;
@@ -7,15 +10,19 @@
 
 .bookmark-card-title {
   font-size: 20px;
-  color: var(--color-primary);
-  margin-bottom: 4px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
 }
 
 .bookmark-card-category {
   display: inline-block;
-  font-size: 13px;
-  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background-color: var(--primary-soft);
+  color: var(--primary);
   text-transform: uppercase;
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
-

@@ -1,0 +1,443 @@
+[
+  {
+    "title": "CSS Selectors",
+    "slug": "css-selectors",
+    "category": "css",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Target HTML elements precisely using tag, class, id, descendant, and pseudo-class selectors.",
+    "keyPoints": [
+      "Class selectors (.card) are reusable and the preferred way to style components.",
+      "ID selectors (#header) have high specificity and are harder to override.",
+      "Pseudo-classes like :hover and :focus-visible style interactive states."
+    ],
+    "content": "## Matching Elements in CSS\n\nSelectors tell the browser which HTML elements should receive a set of CSS rules. You can match by tag name (`p`), class name (`.doc-card`), or unique ID (`#main`).\n\n### Specificity\n\nWhen two rules target the same element, CSS uses specificity to decide which wins: inline styles beat IDs, IDs beat classes, and classes beat tag names. Keeping most styles on simple class names prevents specificity battles.\n\n### Combinators and States\n\nUse a space (`.sidebar a`) to match descendants, `>` (`.nav > a`) for direct children, and pseudo-classes like `:hover` or `:focus-visible` to style user interactions.",
+    "syntax": ".card:hover {\n  border-color: #2563EB;\n}",
+    "examples": [
+      {
+        "title": "Class and Descendant Selector",
+        "code": ".doc-card {\n  padding: 20px;\n  border: 1px solid #E2E8F0;\n}\n\n.doc-card h2 {\n  margin-bottom: 8px;\n}",
+        "output": "Styles .doc-card containers and any h2 inside them."
+      },
+      {
+        "title": "Hover and Focus States",
+        "code": ".btn:hover {\n  opacity: 0.9;\n}\n\n.btn:focus-visible {\n  outline: 2px solid #2563EB;\n}",
+        "output": "Dims the button on hover and shows a clear outline on keyboard focus."
+      }
+    ],
+    "commonMistakes": [
+      "Overusing #id selectors or !important instead of clean classes.",
+      "Writing overly deep selectors like div > ul > li > a > span.",
+      "Forgetting the leading dot (.) on a class selector."
+    ],
+    "tags": ["css", "selectors", "specificity", "hover"],
+    "relatedTopics": ["css-box-model", "css-variables"],
+    "quiz": [
+      {
+        "question": "Which selector has the highest specificity among these three?",
+        "options": ["p", ".card", "#main", "div p"],
+        "correctIndex": 2,
+        "explanation": "ID selectors (#main) have higher specificity than classes or tag selectors."
+      },
+      {
+        "question": "What does .sidebar > a select?",
+        "options": ["All <a> tags anywhere inside .sidebar", "Only <a> tags that are direct children of .sidebar", "The first <a> tag in .sidebar", "Siblings of .sidebar"],
+        "correctIndex": 1,
+        "explanation": "The > combinator selects only direct children."
+      },
+      {
+        "question": "Which pseudo-class targets keyboard focus without showing on mouse clicks?",
+        "options": [":hover", ":active", ":focus-visible", ":visited"],
+        "correctIndex": 2,
+        "explanation": ":focus-visible applies focus styles primarily for keyboard navigation."
+      }
+    ]
+  },
+  {
+    "title": "CSS Box Model",
+    "slug": "css-box-model",
+    "category": "css",
+    "group": "Fundamentals",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Control element sizing and spacing with content, padding, border, margin, and box-sizing.",
+    "keyPoints": [
+      "Every element is a rectangular box made of content, padding, border, and margin.",
+      "Padding adds space inside the border; margin adds space outside.",
+      "Setting box-sizing: border-box makes width include padding and border."
+    ],
+    "content": "## Anatomy of a Box\n\nEvery HTML element renders as a rectangular box with four layers from inside to outside: content, padding, border, and margin. Padding sits inside the border and shares the element's background color, while margin creates transparent space between neighboring elements.\n\n### Why `box-sizing: border-box` Helps\n\nBy default (`content-box`), adding `padding: 20px` to a `width: 300px` box makes it `340px` wide. Setting `box-sizing: border-box` globally ensures `width` and `height` include padding and borders, making layouts predictable.",
+    "syntax": "* {\n  box-sizing: border-box;\n}\n\n.box {\n  width: 300px;\n  padding: 16px;\n  border: 1px solid #E2E8F0;\n  margin-bottom: 16px;\n}",
+    "examples": [
+      {
+        "title": "Predictable Card Width",
+        "code": "* {\n  box-sizing: border-box;\n}\n\n.card {\n  width: 100%;\n  padding: 20px;\n  border: 1px solid #CBD5E1;\n}",
+        "output": "Card stays exactly 100% wide without overflowing its parent."
+      },
+      {
+        "title": "Margin vs Padding",
+        "code": ".alert {\n  padding: 12px 16px;\n  margin-top: 16px;\n  border: 1px solid #2563EB;\n}",
+        "output": "Adds breathing room inside the border and space above the box."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting box-sizing: border-box and getting unexpected horizontal overflow.",
+      "Confusing padding (inside) with margin (outside).",
+      "Forgetting that vertical margins between two blocks can collapse."
+    ],
+    "tags": ["css", "box-model", "padding", "margin"],
+    "relatedTopics": ["css-selectors", "css-flexbox"],
+    "quiz": [
+      {
+        "question": "Which property adds space inside an element's border?",
+        "options": ["margin", "padding", "gap", "outline"],
+        "correctIndex": 1,
+        "explanation": "Padding creates space between the content and the border."
+      },
+      {
+        "question": "What does box-sizing: border-box do?",
+        "options": ["Hides borders", "Includes padding and border inside the element's width and height", "Doubles the margin", "Centers the element"],
+        "correctIndex": 1,
+        "explanation": "border-box keeps total width equal to the specified width."
+      },
+      {
+        "question": "Which layer is outermost in the CSS box model?",
+        "options": ["content", "padding", "border", "margin"],
+        "correctIndex": 3,
+        "explanation": "The order from inside out is content, padding, border, margin."
+      }
+    ]
+  },
+  {
+    "title": "CSS Flexbox",
+    "slug": "css-flexbox",
+    "category": "css",
+    "group": "Layout",
+    "order": 3,
+    "difficulty": "beginner",
+    "summary": "Arrange and align items in one-dimensional rows or columns with Flexbox.",
+    "keyPoints": [
+      "Set display: flex on the parent container, not the children.",
+      "Use justify-content for main-axis alignment and align-items for cross-axis alignment.",
+      "Use gap for clean spacing between flex items."
+    ],
+    "content": "## One-Dimensional Layouts\n\nFlexbox is designed for laying out items along a single row or column. When you add `display: flex` to a parent container, its direct children become flex items.\n\n### Alignment and Spacing\n\nBy default, `flex-direction` is `row` (horizontal). `justify-content` controls spacing along the main axis (`flex-start`, `center`, `space-between`), while `align-items` aligns items along the cross axis (`center`, `stretch`). Use `gap` to separate items without messy margins.\n\n### Wrapping on Small Screens\n\nAdd `flex-wrap: wrap` when cards or buttons should move onto a new line instead of shrinking too narrow on mobile.",
+    "syntax": ".container {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}",
+    "examples": [
+      {
+        "title": "Header Navigation Bar",
+        "code": ".header-inner {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n  gap: 16px;\n}",
+        "output": "Aligns logo on the left and links on the right, vertically centered."
+      },
+      {
+        "title": "Responsive Wrapping Cards",
+        "code": ".card-row {\n  display: flex;\n  flex-wrap: wrap;\n  gap: 16px;\n}\n\n.card-row > div {\n  flex: 1 1 220px;\n}",
+        "output": "Cards grow to fill space and wrap to new rows below 220px."
+      }
+    ],
+    "commonMistakes": [
+      "Putting justify-content on child items instead of the flex parent.",
+      "Forgetting flex-wrap: wrap on multi-item rows.",
+      "Using float or inline-block hacks instead of Flexbox."
+    ],
+    "tags": ["css", "flexbox", "layout", "alignment"],
+    "relatedTopics": ["css-grid", "css-responsive-media-queries"],
+    "quiz": [
+      {
+        "question": "Which property aligns flex items along the main axis?",
+        "options": ["align-items", "justify-content", "flex-wrap", "place-items"],
+        "correctIndex": 1,
+        "explanation": "justify-content controls alignment along the main axis."
+      },
+      {
+        "question": "What does flex-wrap: wrap do?",
+        "options": ["Centers items", "Allows items to wrap onto multiple lines when space runs out", "Reverses item order", "Hides overflowing items"],
+        "correctIndex": 1,
+        "explanation": "By default flex items stay on one line; wrap lets them break onto new lines."
+      },
+      {
+        "question": "Which property is best for spacing between flex items?",
+        "options": ["gap", "border-spacing", "padding-between", "float"],
+        "correctIndex": 0,
+        "explanation": "gap adds consistent spacing only between items, not on outer edges."
+      }
+    ]
+  },
+  {
+    "title": "CSS Grid",
+    "slug": "css-grid",
+    "category": "css",
+    "group": "Layout",
+    "order": 4,
+    "difficulty": "intermediate",
+    "summary": "Build two-dimensional layouts with rows and columns using CSS Grid.",
+    "keyPoints": [
+      "Grid controls both rows and columns at the same time.",
+      "The fr unit divides available space proportionally.",
+      "repeat(auto-fit, minmax(220px, 1fr)) creates responsive grids without media queries."
+    ],
+    "content": "## Two-Dimensional Layouts\n\nWhile Flexbox excels at a single row or column, CSS Grid lets you define both rows and columns together. Apply `display: grid` to a container and specify column tracks with `grid-template-columns`.\n\n### Flexible Tracks with `fr`\n\nThe `fr` unit represents a fraction of the remaining space in the grid container. Writing `grid-template-columns: repeat(3, 1fr)` creates three equal columns. Combine `repeat(auto-fit, minmax(220px, 1fr))` to automatically adjust the column count based on screen width.",
+    "syntax": ".grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 20px;\n}",
+    "examples": [
+      {
+        "title": "Responsive Card Grid",
+        "code": ".cards {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));\n  gap: 16px;\n}",
+        "output": "Fits as many 220px+ cards per row as the viewport allows."
+      },
+      {
+        "title": "Sidebar + Content Grid",
+        "code": ".page {\n  display: grid;\n  grid-template-columns: 240px 1fr;\n  gap: 24px;\n}",
+        "output": "Creates a 240px fixed sidebar next to fluid main content."
+      }
+    ],
+    "commonMistakes": [
+      "Using fixed pixel columns that overflow on mobile screens.",
+      "Forgetting gap and adding margin to every grid child.",
+      "Confusing Flexbox (1D) with Grid (2D)."
+    ],
+    "tags": ["css", "grid", "layout", "responsive"],
+    "relatedTopics": ["css-flexbox", "css-responsive-media-queries"],
+    "quiz": [
+      {
+        "question": "What does the fr unit represent in CSS Grid?",
+        "options": ["Fixed pixels", "A fraction of available space", "Font relative size", "Full row height"],
+        "correctIndex": 1,
+        "explanation": "fr distributes remaining space proportionally across grid tracks."
+      },
+      {
+        "question": "Which property defines the columns of a grid?",
+        "options": ["grid-columns", "grid-template-columns", "flex-direction", "column-count"],
+        "correctIndex": 1,
+        "explanation": "grid-template-columns specifies the number and width of columns."
+      },
+      {
+        "question": "What does minmax(220px, 1fr) guarantee?",
+        "options": ["Columns are always 220px", "Columns are at least 220px and can grow up to 1fr", "Maximum width is 220px", "Rows are 220px tall"],
+        "correctIndex": 1,
+        "explanation": "minmax sets both a minimum and maximum size for a grid track."
+      }
+    ]
+  },
+  {
+    "title": "CSS Positioning",
+    "slug": "css-positioning",
+    "category": "css",
+    "group": "Layout",
+    "order": 5,
+    "difficulty": "intermediate",
+    "summary": "Place elements relative to their parent, the viewport, or scroll position.",
+    "keyPoints": [
+      "relative offsets an element and acts as an anchor for absolute children.",
+      "absolute removes an element from normal flow relative to its nearest positioned ancestor.",
+      "fixed pins an element to the browser viewport (like a floating chat button)."
+    ],
+    "content": "## Position Values\n\nBy default, elements have `position: static` and follow normal document flow. Changing `position` lets you layer or pin UI elements like dropdowns, badges, and floating buttons.\n\n### Relative and Absolute\n\nSetting `position: relative` on a container (such as a search bar wrapper) lets you place a child with `position: absolute; top: 100%; left: 0;` directly underneath it.\n\n### Fixed and Sticky\n\n`position: fixed` pins an element to the viewport even when scrolling—ideal for a bottom-right `Ask AI` button. `position: sticky` behaves like relative until it hits a scroll threshold like `top: 0`.",
+    "syntax": ".parent {\n  position: relative;\n}\n\n.dropdown {\n  position: absolute;\n  top: 100%;\n  left: 0;\n}",
+    "examples": [
+      {
+        "title": "Floating Bottom-Right Button",
+        "code": ".chat-fab {\n  position: fixed;\n  bottom: 24px;\n  right: 24px;\n  z-index: 50;\n}",
+        "output": "Pins the button 24px from the bottom-right corner of the screen."
+      },
+      {
+        "title": "Dropdown Anchored to Input",
+        "code": ".search-bar {\n  position: relative;\n}\n\n.search-dropdown {\n  position: absolute;\n  top: 100%;\n  left: 0;\n  right: 0;\n}",
+        "output": "Positions the dropdown directly below the search input."
+      }
+    ],
+    "commonMistakes": [
+      "Using position: absolute without setting position: relative on the parent.",
+      "Using position: fixed for normal layout instead of Flexbox or Grid.",
+      "Forgetting z-index when layered elements overlap."
+    ],
+    "tags": ["css", "position", "fixed", "absolute"],
+    "relatedTopics": ["css-flexbox", "css-box-model"],
+    "quiz": [
+      {
+        "question": "Which position value keeps a floating button in the corner while scrolling?",
+        "options": ["static", "relative", "fixed", "inherit"],
+        "correctIndex": 2,
+        "explanation": "fixed positions an element relative to the browser viewport."
+      },
+      {
+        "question": "What does an absolute element position itself relative to?",
+        "options": ["Always its immediate parent", "The nearest ancestor with position other than static", "Only the body", "The next sibling"],
+        "correctIndex": 1,
+        "explanation": "An absolute child anchors to the nearest positioned ancestor (e.g., position: relative)."
+      },
+      {
+        "question": "Which property controls stacking order for overlapping positioned elements?",
+        "options": ["order", "z-index", "layer", "depth"],
+        "correctIndex": 1,
+        "explanation": "z-index determines which positioned element appears on top."
+      }
+    ]
+  },
+  {
+    "title": "CSS Responsive Design and Media Queries",
+    "slug": "css-responsive-media-queries",
+    "category": "css",
+    "group": "Responsive",
+    "order": 6,
+    "difficulty": "intermediate",
+    "summary": "Adapt layouts to phones, tablets, and desktops using fluid units and @media rules.",
+    "keyPoints": [
+      "Always pair responsive CSS with the HTML viewport meta tag.",
+      "Use fluid widths (%, max-width, flex) instead of fixed pixel widths.",
+      "Media queries like @media (max-width: 768px) adjust layout for small screens."
+    ],
+    "content": "## Designing for Every Screen\n\nVisitors read documentation on phones, laptops, and large monitors. Responsive design combines flexible containers with `@media` queries so content never requires horizontal scrolling on mobile.\n\n### Fluid Sizing First\n\nSet `max-width: 1200px; width: 100%;` on main containers rather than a rigid `width: 1200px`. Use `flex-wrap: wrap` on navigation bars and button rows.\n\n### Using `@media` Breakpoints\n\nWhen a side-by-side layout becomes too narrow—for example below `768px`—a media query can switch `flex-direction` from `row` to `column` so the sidebar stacks cleanly above the main content.",
+    "syntax": "@media (max-width: 768px) {\n  .app-layout {\n    flex-direction: column;\n  }\n}",
+    "examples": [
+      {
+        "title": "Stacking Sidebar on Mobile",
+        "code": ".app-layout {\n  display: flex;\n  gap: 24px;\n}\n\n@media (max-width: 768px) {\n  .app-layout {\n    flex-direction: column;\n  }\n}",
+        "output": "Shows sidebar on the left on desktop and above content on phones."
+      },
+      {
+        "title": "Fluid Container",
+        "code": ".container {\n  width: 100%;\n  max-width: 960px;\n  margin: 0 auto;\n  padding: 0 16px;\n}",
+        "output": "Centers content up to 960px and shrinks smoothly on smaller screens."
+      }
+    ],
+    "commonMistakes": [
+      "Using fixed pixel widths like width: 800px on cards or inputs.",
+      "Forgetting the viewport meta tag in index.html.",
+      "Testing only on desktop without checking 375px mobile width."
+    ],
+    "tags": ["css", "responsive", "media-queries", "mobile"],
+    "relatedTopics": ["css-flexbox", "html-document-structure"],
+    "quiz": [
+      {
+        "question": "What does @media (max-width: 768px) target?",
+        "options": ["Screens wider than 768px", "Viewports 768px wide or narrower", "Only printers", "Only landscape tablets"],
+        "correctIndex": 1,
+        "explanation": "max-width: 768px applies when the viewport width is 768px or less."
+      },
+      {
+        "question": "Why is max-width: 960px better than width: 960px?",
+        "options": ["It allows the container to shrink on narrow screens", "It increases font size", "It disables scrolling", "It centers text"],
+        "correctIndex": 0,
+        "explanation": "max-width caps the upper size while letting the element shrink on smaller viewports."
+      },
+      {
+        "question": "Which flex property stacks a row layout vertically on mobile?",
+        "options": ["flex-wrap: column", "flex-direction: column", "align-items: column", "display: block"],
+        "correctIndex": 1,
+        "explanation": "flex-direction: column changes the main axis from horizontal to vertical."
+      }
+    ]
+  },
+  {
+    "title": "CSS Variables",
+    "slug": "css-variables",
+    "category": "css",
+    "group": "Theming",
+    "order": 7,
+    "difficulty": "intermediate",
+    "summary": "Store reusable colors and values in custom properties for easy theming and dark mode.",
+    "keyPoints": [
+      "Declare variables on :root using two leading hyphens (--color-primary).",
+      "Read variables anywhere with var(--color-primary).",
+      "Override variables under [data-theme='dark'] to switch themes instantly."
+    ],
+    "content": "## Reusable Design Tokens\n\nCSS custom properties (commonly called CSS variables) let you define colors, spacing, or fonts in one central place. Variables start with `--` and are usually placed inside `:root` so every element in the document can access them.\n\n### Dynamic Theming\n\nUnlike preprocessor variables, CSS variables live in the browser at runtime. When you override `--color-background` and `--color-text` inside a `[data-theme=\"dark\"]` selector, toggling `data-theme` on `<html>` updates the entire app immediately without reloading stylesheets.",
+    "syntax": ":root {\n  --color-primary: #2563EB;\n}\n\n.btn {\n  background-color: var(--color-primary);\n}",
+    "examples": [
+      {
+        "title": "Light and Dark Theme Variables",
+        "code": ":root {\n  --bg: #F8FAFC;\n  --text: #1E293B;\n}\n\n[data-theme=\"dark\"] {\n  --bg: #0F172A;\n  --text: #E2E8F0;\n}\n\nbody {\n  background-color: var(--bg);\n  color: var(--text);\n}",
+        "output": "Switches body colors automatically when data-theme='dark' is set."
+      },
+      {
+        "title": "Fallback Value in var()",
+        "code": ".card {\n  border-color: var(--color-border, #E2E8F0);\n}",
+        "output": "Uses #E2E8F0 if --color-border is not defined."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting the double hyphen (--) when defining or reading a variable.",
+      "Hardcoding hex colors in component CSS instead of using variables.",
+      "Misspelling variable names (CSS silently ignores undefined variables)."
+    ],
+    "tags": ["css", "variables", "theming", "dark-mode"],
+    "relatedTopics": ["css-selectors", "css-transitions"],
+    "quiz": [
+      {
+        "question": "How do you read a CSS variable named --color-primary?",
+        "options": ["$color-primary", "var(--color-primary)", "get(--color-primary)", "@color-primary"],
+        "correctIndex": 1,
+        "explanation": "The var() function inserts the value of a custom property."
+      },
+      {
+        "question": "Where are global CSS variables typically defined?",
+        "options": [":root", "*::before", "body > div", "@import"],
+        "correctIndex": 0,
+        "explanation": ":root targets the top-level <html> element, making variables globally available."
+      },
+      {
+        "question": "What happens if you pass a second argument to var(--missing, #000)?",
+        "options": ["Syntax error", "It uses #000 as a fallback", "It overrides :root", "It logs a warning"],
+        "correctIndex": 1,
+        "explanation": "The second argument to var() is a fallback value."
+      }
+    ]
+  },
+  {
+    "title": "CSS Transitions",
+    "slug": "css-transitions",
+    "category": "css",
+    "group": "Theming",
+    "order": 8,
+    "difficulty": "beginner",
+    "summary": "Animate property changes smoothly over time using the CSS transition property.",
+    "keyPoints": [
+      "Specify which property to animate, duration, and timing function.",
+      "Keep durations short (0.15s to 0.3s) for snappy UI feedback.",
+      "Put the transition rule on the base state, not only on :hover."
+    ],
+    "content": "## Smooth UI Changes\n\nWithout transitions, hover effects and theme switches snap instantly. Adding `transition` lets the browser interpolate smoothly between old and new values, such as `background-color`, `border-color`, `opacity`, or `transform`.\n\n### Writing Clean Transitions\n\nA transition takes a property name, a duration (like `0.2s`), and an easing curve (like `ease`). Always put `transition` on the base selector so the animation plays smoothly both when hovering in and when moving the mouse away.",
+    "syntax": ".card {\n  transition: background-color 0.2s ease, border-color 0.2s ease;\n}",
+    "examples": [
+      {
+        "title": "Smooth Button Hover",
+        "code": ".btn {\n  opacity: 1;\n  transition: opacity 0.15s ease;\n}\n\n.btn:hover {\n  opacity: 0.85;\n}",
+        "output": "Fades button opacity smoothly over 150ms on hover."
+      },
+      {
+        "title": "Theme Color Transition",
+        "code": "body {\n  background-color: var(--color-background);\n  color: var(--color-text);\n  transition: background-color 0.2s ease, color 0.2s ease;\n}",
+        "output": "Smoothly animates background and text colors when toggling dark mode."
+      }
+    ],
+    "commonMistakes": [
+      "Putting transition only on :hover so the return state snaps abruptly.",
+      "Using transition: all on large pages, which can animate unintended properties.",
+      "Making UI transitions too slow (over 0.5s), which feels sluggish."
+    ],
+    "tags": ["css", "transitions", "animation", "ui"],
+    "relatedTopics": ["css-variables", "css-selectors"],
+    "quiz": [
+      {
+        "question": "Where should the transition property be placed for smooth hover in and out?",
+        "options": ["Only on :hover", "On the base selector", "On :active", "Inside @keyframes"],
+        "correctIndex": 1,
+        "explanation": "Placing transition on the base selector animates both entering and leaving :hover."
+      },
+      {
+        "question": "Which duration is ideal for subtle button and card UI transitions?",
+        "options": ["0.15s to 0.3s", "2s", "5s", "0s"],
+        "correctIndex": 0,
+        "explanation": "Short durations around 150ms-300ms feel responsive without delaying the user."
+      },
+      {
+        "question": "Why is listing specific properties better than transition: all?",
+        "options": ["transition: all is invalid", "Listing properties avoids accidental layout animations", "Specific properties double the speed", "transition: all only works in Chrome"],
+        "correctIndex": 1,
+        "explanation": "Specifying exact properties prevents unexpected animations on unrelated changes."
+      }
+    ]
+  }
+]
+

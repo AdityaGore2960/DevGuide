@@ -12,7 +12,8 @@
 
 .doc-list-title {
   font-size: 20px;
-  color: var(--color-primary);
+  font-weight: 700;
+  color: var(--text);
   margin-bottom: 6px;
   display: flex;
   justify-content: space-between;
@@ -21,13 +22,16 @@
 }
 
 .doc-completed-tick {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
-  color: var(--color-success);
+  background-color: var(--diff-beginner-bg);
+  color: var(--diff-beginner-text);
+  padding: 3px 10px;
+  border-radius: 999px;
 }
 
 .doc-list-summary {
-  color: var(--color-text-secondary);
-  font-size: 16px;
+  color: var(--text-muted);
+  font-size: 15px;
 }
 

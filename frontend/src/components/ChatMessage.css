@@ -1,6 +1,9 @@
+/* =========================================================
+   CHAT MESSAGE BUBBLES
+   ========================================================= */
 .chat-msg {
-  padding: 10px 12px;
-  border-radius: 8px;
+  padding: 10px 14px;
+  border-radius: 18px;
   font-size: 15px;
   line-height: 1.5;
   max-width: 92%;
@@ -9,15 +12,15 @@
 
 .chat-msg-user {
   align-self: flex-end;
-  background-color: var(--color-primary);
-  color: var(--color-btn-text);
+  background-color: var(--primary);
+  color: #FFFFFF;
 }
 
 .chat-msg-assistant {
   align-self: flex-start;
-  background-color: var(--color-background);
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  color: var(--text);
 }
 
 .chat-msg-text {
@@ -27,4 +30,3 @@
 .chat-msg-text:last-child {
   margin-bottom: 0;
 }
-

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const Feedback = require('../models/Feedback');
 const Doc = require('../models/Doc');
 
@@ -12,6 +13,9 @@ async function getVoteCounts(docId) {
 async function submitFeedback(req, res) {
   try {
     const docId = req.params.docId;
+    if (!mongoose.Types.ObjectId.isValid(docId)) {
+      return res.status(400).json({ message: 'Invalid doc ID' });
+    }
     const helpful = req.body.helpful;
     const comment = typeof req.body.comment === 'string' ? req.body.comment.trim() : '';
 
@@ -48,6 +52,9 @@ async function submitFeedback(req, res) {
 async function getFeedback(req, res) {
   try {
     const docId = req.params.docId;
+    if (!mongoose.Types.ObjectId.isValid(docId)) {
+      return res.status(400).json({ message: 'Invalid doc ID' });
+    }
     const counts = await getVoteCounts(docId);
 
     let myVote = null;

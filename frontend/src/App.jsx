@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { getMe } from './api';
 import Header from './components/Header';
 import Sidebar from './components/Sidebar';
 import HomePage from './pages/HomePage';
@@ -19,13 +20,23 @@ import ChatWidget from './components/ChatWidget';
 function App() {
   const [user, setUser] = useState(null);
 
-  // Restore saved user from localStorage on initial load
+  // Restore saved user from localStorage and verify token on initial load
   useEffect(function () {
     const savedUser = localStorage.getItem('user');
     const savedToken = localStorage.getItem('token');
     if (savedUser && savedToken) {
       try {
         setUser(JSON.parse(savedUser));
+        getMe().then(function (freshUser) {
+          setUser(freshUser);
+          localStorage.setItem('user', JSON.stringify(freshUser));
+        }).catch(function (err) {
+          if (err.response && err.response.status === 401) {
+            localStorage.removeItem('user');
+            localStorage.removeItem('token');
+            setUser(null);
+          }
+        });
       } catch (err) {
         localStorage.removeItem('user');
         localStorage.removeItem('token');

@@ -1,0 +1,444 @@
+[
+  {
+    "title": "HTML Document Structure",
+    "slug": "html-document-structure",
+    "category": "html",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Understand the required skeleton of an HTML5 page, including DOCTYPE, head, and body.",
+    "keyPoints": [
+      "Every HTML5 file starts with <!DOCTYPE html> to trigger standards mode.",
+      "The <head> holds metadata like title, charset, and stylesheets.",
+      "The <body> holds all visible content on the page.",
+      "Always include a viewport meta tag for mobile responsiveness."
+    ],
+    "content": "## Why Document Structure Matters\n\nBrowsers rely on a predictable document skeleton to parse your page correctly. Without a proper structure, browsers may fall back into quirks mode, causing inconsistent layout and font sizing across devices.\n\n### The Head vs. The Body\n\nThe `<html>` element wraps everything on the page and should declare a `lang` attribute such as `lang=\"en\"` for screen readers and search engines. Inside it, the `<head>` element contains configuration that visitors do not see directly: character encoding (`UTF-8`), the mobile viewport meta tag, the browser tab `<title>`, and links to CSS files.\n\n### Visible Content\n\nEverything the visitor reads or interacts with belongs inside `<body>`. Keeping scripts at the end of `<body>` or using `defer` ensures the page renders before JavaScript executes.",
+    "syntax": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>Page Title</title>\n  </head>\n  <body>\n    <h1>Hello World</h1>\n  </body>\n</html>",
+    "examples": [
+      {
+        "title": "Minimal HTML5 Starter",
+        "code": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <title>DevGuide</title>\n  </head>\n  <body>\n    <h1>Welcome to DevGuide</h1>\n  </body>\n</html>",
+        "output": "Displays 'Welcome to DevGuide' with 'DevGuide' in the browser tab."
+      },
+      {
+        "title": "Linking an External Stylesheet",
+        "code": "<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n  <link rel=\"stylesheet\" href=\"styles.css\" />\n  <title>Styled Page</title>\n</head>",
+        "output": "Loads styles.css before painting the body content."
+      }
+    ],
+    "commonMistakes": [
+      "Omitting <!DOCTYPE html> and triggering browser quirks mode.",
+      "Forgetting the viewport meta tag, making mobile pages zoom out.",
+      "Putting visible headings or paragraphs inside <head>."
+    ],
+    "tags": ["html", "doctype", "head", "body"],
+    "relatedTopics": ["html-semantic-tags", "html-accessibility-basics"],
+    "quiz": [
+      {
+        "question": "Which declaration must appear on the very first line of an HTML5 document?",
+        "options": ["<html>", "<!DOCTYPE html>", "<head>", "<meta charset='UTF-8'>"],
+        "correctIndex": 1,
+        "explanation": "<!DOCTYPE html> tells the browser to render the page in HTML5 standards mode."
+      },
+      {
+        "question": "Where should the <title> element be placed?",
+        "options": ["Inside <body>", "Inside <header>", "Inside <head>", "Before <!DOCTYPE html>"],
+        "correctIndex": 2,
+        "explanation": "<title> is metadata for the browser tab and belongs inside <head>."
+      },
+      {
+        "question": "Why should you set lang='en' on the <html> tag?",
+        "options": ["It speeds up CSS", "It helps screen readers and search engines", "It enables JavaScript", "It centers the page"],
+        "correctIndex": 1,
+        "explanation": "Screen readers use the lang attribute to choose the right pronunciation rules."
+      }
+    ]
+  },
+  {
+    "title": "HTML Semantic Tags",
+    "slug": "html-semantic-tags",
+    "category": "html",
+    "group": "Structure",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Use meaningful elements like header, nav, main, article, and footer to structure pages.",
+    "keyPoints": [
+      "Semantic tags describe the role of content, not just its appearance.",
+      "Use one <main> element per page for the primary content.",
+      "Screen readers use landmarks like <nav> and <main> to jump between sections."
+    ],
+    "content": "## Meaningful Markup\n\nA generic `<div>` tells neither a browser nor a developer what is inside it. Semantic elements such as `<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, and `<footer>` communicate the structure of your document clearly.\n\n### Core Page Landmarks\n\nPlace your site logo and top bar inside `<header>`, navigation links inside `<nav>`, and the unique content of the page inside `<main>`. Use `<article>` for self-contained pieces like a blog post or documentation topic, and `<footer>` for copyright or secondary links.\n\n### Accessibility and SEO Benefits\n\nAssistive technologies build a landmark menu directly from semantic tags, letting keyboard and screen-reader users skip repeated navigation menus in one keystroke.",
+    "syntax": "<header>\n  <nav>...</nav>\n</header>\n<main>\n  <article>...</article>\n</main>\n<footer>...</footer>",
+    "examples": [
+      {
+        "title": "Documentation Article Layout",
+        "code": "<header>\n  <h1>DevGuide</h1>\n</header>\n<main>\n  <article>\n    <h2>Semantic HTML</h2>\n    <p>Meaningful tags improve accessibility.</p>\n  </article>\n</main>",
+        "output": "Creates header, main, and article landmarks in the accessibility tree."
+      },
+      {
+        "title": "Navigation Landmark",
+        "code": "<nav aria-label=\"Primary\">\n  <a href=\"/\">Home</a>\n  <a href=\"/docs\">Docs</a>\n</nav>",
+        "output": "Groups primary links inside a recognizable navigation landmark."
+      }
+    ],
+    "commonMistakes": [
+      "Using multiple <main> elements on the same page.",
+      "Wrapping everything in <div> tags when <nav> or <main> fits.",
+      "Using <section> purely for CSS styling instead of a <div>."
+    ],
+    "tags": ["html", "semantic", "landmarks", "seo"],
+    "relatedTopics": ["html-document-structure", "html-accessibility-basics"],
+    "quiz": [
+      {
+        "question": "How many visible <main> elements should a single HTML page have?",
+        "options": ["One per section", "Exactly one", "As many as needed", "None"],
+        "correctIndex": 1,
+        "explanation": "A page should have only one visible <main> landmark for its primary content."
+      },
+      {
+        "question": "Which tag is best for a standalone blog post or doc topic?",
+        "options": ["<div>", "<span>", "<article>", "<aside>"],
+        "correctIndex": 2,
+        "explanation": "<article> represents self-contained content that makes sense on its own."
+      },
+      {
+        "question": "Why are semantic tags better than plain <div> elements?",
+        "options": ["They run faster in Node.js", "They provide meaning for accessibility and SEO", "They automatically add flexbox", "They prevent 404 errors"],
+        "correctIndex": 1,
+        "explanation": "Semantic elements expose landmark roles to screen readers and search engines."
+      }
+    ]
+  },
+  {
+    "title": "HTML Forms",
+    "slug": "html-forms",
+    "category": "html",
+    "group": "Forms",
+    "order": 3,
+    "difficulty": "beginner",
+    "summary": "Collect user input cleanly using form, label, input, and button elements.",
+    "keyPoints": [
+      "Wrap related inputs inside a <form> element.",
+      "Connect every <label> to its input using matching for and id attributes.",
+      "Use <button type='submit'> to trigger form submission."
+    ],
+    "content": "## Building Accessible Forms\n\nForms are how users log in, search, and send data to your server. A `<form>` element groups inputs together and lets users submit by pressing Enter or clicking a submit button.\n\n### Labels and Names\n\nEvery input should have a visible `<label>` whose `for` attribute matches the input's `id`. Clicking the label focuses the input, and screen readers announce the label when the user tabs into the field. Each input also needs a `name` attribute if the form submits directly to a server.\n\n### Handling Submission\n\nUse `method=\"POST\"` when sending sensitive data like passwords, or handle the `submit` event in JavaScript with `event.preventDefault()` in single-page apps.",
+    "syntax": "<form action=\"/submit\" method=\"POST\">\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required />\n  <button type=\"submit\">Submit</button>\n</form>",
+    "examples": [
+      {
+        "title": "Simple Login Form",
+        "code": "<form>\n  <label for=\"username\">Username</label>\n  <input id=\"username\" name=\"username\" type=\"text\" required />\n  <button type=\"submit\">Log In</button>\n</form>",
+        "output": "Renders a labeled Username input and a Log In button."
+      },
+      {
+        "title": "Search Form with GET",
+        "code": "<form action=\"/search\" method=\"GET\">\n  <label for=\"q\">Search</label>\n  <input id=\"q\" name=\"q\" type=\"search\" />\n  <button type=\"submit\">Go</button>\n</form>",
+        "output": "Submits the query as /search?q=value."
+      }
+    ],
+    "commonMistakes": [
+      "Using placeholder text instead of a real <label> element.",
+      "Forgetting type='button' on non-submit buttons inside a form.",
+      "Forgetting matching for and id attributes on labels and inputs."
+    ],
+    "tags": ["html", "forms", "label", "submit"],
+    "relatedTopics": ["html-inputs-validation", "react-forms"],
+    "quiz": [
+      {
+        "question": "Which attribute on <label> links it to an <input id='email'>?",
+        "options": ["name='email'", "for='email'", "id='email'", "target='email'"],
+        "correctIndex": 1,
+        "explanation": "The for attribute on <label> must match the id attribute on the input."
+      },
+      {
+        "question": "What is the default type of a <button> inside a <form> if omitted?",
+        "options": ["button", "reset", "submit", "none"],
+        "correctIndex": 2,
+        "explanation": "A <button> inside a <form> defaults to type='submit'."
+      },
+      {
+        "question": "Which HTTP method should be used for a login form?",
+        "options": ["GET", "POST", "HEAD", "OPTIONS"],
+        "correctIndex": 1,
+        "explanation": "POST keeps credentials out of the URL query string."
+      }
+    ]
+  },
+  {
+    "title": "HTML Inputs and Validation",
+    "slug": "html-inputs-validation",
+    "category": "html",
+    "group": "Forms",
+    "order": 4,
+    "difficulty": "intermediate",
+    "summary": "Use built-in input types and HTML validation attributes before writing JavaScript.",
+    "keyPoints": [
+      "Specific types like email, number, and password improve mobile keyboards.",
+      "Built-in attributes like required, minlength, and max catch basic errors.",
+      "Always validate on the server too, since client validation can be bypassed."
+    ],
+    "content": "## Choosing the Right Input Type\n\nHTML provides specialized `type` values such as `email`, `password`, `number`, `url`, and `date`. On mobile devices, these automatically display tailored keyboards (like an `@` key for email addresses).\n\n### Built-In Validation Attributes\n\nYou can enforce rules directly in HTML using `required`, `minlength`, `maxlength`, `min`, `max`, and `pattern`. When a user tries to submit invalid data, the browser blocks submission and displays a native error message.\n\n### Client vs. Server Validation\n\nHTML validation gives fast feedback to honest users, but anyone can disable it in DevTools. Always repeat validation in your Express backend before saving to MongoDB.",
+    "syntax": "<input type=\"password\" minlength=\"6\" maxlength=\"50\" required />",
+    "examples": [
+      {
+        "title": "Required Email and Password",
+        "code": "<form>\n  <label for=\"mail\">Email</label>\n  <input id=\"mail\" type=\"email\" required />\n  <label for=\"pw\">Password</label>\n  <input id=\"pw\" type=\"password\" minlength=\"6\" required />\n  <button type=\"submit\">Register</button>\n</form>",
+        "output": "Blocks submission if email is malformed or password is under 6 characters."
+      },
+      {
+        "title": "Number Range Input",
+        "code": "<label for=\"qty\">Quantity (1-10)</label>\n<input id=\"qty\" type=\"number\" min=\"1\" max=\"10\" value=\"1\" />",
+        "output": "Restricts numeric input between 1 and 10."
+      }
+    ],
+    "commonMistakes": [
+      "Relying only on HTML validation without validating on the backend.",
+      "Using type='text' for email or password fields.",
+      "Setting confusing pattern regexes without a helpful title attribute."
+    ],
+    "tags": ["html", "input", "validation", "forms"],
+    "relatedTopics": ["html-forms", "html-accessibility-basics"],
+    "quiz": [
+      {
+        "question": "Which attribute prevents a form from submitting when a field is empty?",
+        "options": ["needed", "required", "validate", "mandatory"],
+        "correctIndex": 1,
+        "explanation": "The boolean required attribute forces the user to fill in the field."
+      },
+      {
+        "question": "Which attribute sets the minimum character count for a text or password input?",
+        "options": ["min", "minchars", "minlength", "size"],
+        "correctIndex": 2,
+        "explanation": "minlength checks string length, whereas min is for numeric/date values."
+      },
+      {
+        "question": "Is HTML input validation enough for security?",
+        "options": ["Yes, browsers enforce it", "No, always validate on the server too", "Only with POST", "Only with type='email'"],
+        "correctIndex": 1,
+        "explanation": "Client-side validation can be bypassed, so server validation is mandatory."
+      }
+    ]
+  },
+  {
+    "title": "HTML Tables",
+    "slug": "html-tables",
+    "category": "html",
+    "group": "Data Display",
+    "order": 5,
+    "difficulty": "beginner",
+    "summary": "Display structured rows and columns of data using table, thead, tbody, tr, th, and td.",
+    "keyPoints": [
+      "Use tables for tabular data, never for general page layout.",
+      "Separate headers in <thead> from data rows in <tbody>.",
+      "Use <th scope='col'> for column headers to help screen readers."
+    ],
+    "content": "## Structuring Tabular Data\n\nHTML tables organize related data into rows and columns, such as an admin doc list or a pricing comparison. A well-structured table uses `<thead>` for column headings and `<tbody>` for data rows.\n\n### Rows, Headers, and Cells\n\nEach row is wrapped in `<tr>`. Inside `<thead>`, use `<th>` (table header) with `scope=\"col\"` so assistive tools know which header describes each column. Inside `<tbody>`, use `<td>` (table data) for regular cells.\n\n### Responsive Tables\n\nWide tables can overflow small mobile screens. Wrapping your `<table>` in a container with `overflow-x: auto` lets mobile users scroll horizontally without breaking the page layout.",
+    "syntax": "<table>\n  <thead>\n    <tr><th scope=\"col\">Name</th><th scope=\"col\">Role</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Ada</td><td>Admin</td></tr>\n  </tbody>\n</table>",
+    "examples": [
+      {
+        "title": "Simple User Table",
+        "code": "<table>\n  <thead>\n    <tr>\n      <th scope=\"col\">Topic</th>\n      <th scope=\"col\">Category</th>\n    </tr>\n  </thead>\n  <tbody>\n    <tr>\n      <td>Flexbox</td>\n      <td>CSS</td>\n    </tr>\n  </tbody>\n</table>",
+        "output": "Renders a two-column table with Topic and Category headers."
+      },
+      {
+        "title": "Table with Caption",
+        "code": "<table>\n  <caption>Team Members</caption>\n  <thead>\n    <tr><th scope=\"col\">Name</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>Linus</td></tr>\n  </tbody>\n</table>",
+        "output": "Displays a table titled 'Team Members'."
+      }
+    ],
+    "commonMistakes": [
+      "Using <table> elements to build page layouts instead of CSS Flexbox or Grid.",
+      "Using <td> instead of <th> for header cells.",
+      "Forgetting a scrollable wrapper for wide tables on mobile."
+    ],
+    "tags": ["html", "table", "data", "accessibility"],
+    "relatedTopics": ["html-lists", "css-grid"],
+    "quiz": [
+      {
+        "question": "Which tag defines a header cell in an HTML table?",
+        "options": ["<td>", "<th>", "<thead>", "<header>"],
+        "correctIndex": 1,
+        "explanation": "<th> marks a table header cell, while <td> marks a data cell."
+      },
+      {
+        "question": "What should HTML tables be used for?",
+        "options": ["Page navigation bars", "Two-column page layouts", "Tabular data like rows and columns", "Centering a div"],
+        "correctIndex": 2,
+        "explanation": "Tables are meant for tabular data; CSS Flexbox and Grid handle page layout."
+      },
+      {
+        "question": "Which attribute on <th> indicates it labels a column?",
+        "options": ["role='col'", "scope='col'", "type='col'", "col='true'"],
+        "correctIndex": 1,
+        "explanation": "scope='col' associates the header cell with its column."
+      }
+    ]
+  },
+  {
+    "title": "HTML Lists",
+    "slug": "html-lists",
+    "category": "html",
+    "group": "Data Display",
+    "order": 6,
+    "difficulty": "beginner",
+    "summary": "Group related items with unordered lists (ul), ordered lists (ol), and list items (li).",
+    "keyPoints": [
+      "Use <ul> when item order does not matter (bullets).",
+      "Use <ol> when sequence or steps matter (numbers).",
+      "Direct children of <ul> and <ol> must be <li> elements."
+    ],
+    "content": "## Ordered vs. Unordered Lists\n\nLists are everywhere on the web: navigation menus, feature checklists, and step-by-step tutorials. HTML gives you `<ul>` for unordered (bulleted) lists and `<ol>` for ordered (numbered) lists.\n\n### Valid Nesting\n\nOnly `<li>` elements should be direct children of a `<ul>` or `<ol>`. If you need a sub-list, place the nested `<ul>` or `<ol>` inside an `<li>` element, not directly inside the outer list.\n\n### Styling Lists\n\nBrowsers add default left padding and bullets or numbers. For navigation bars or sidebars, you can remove bullets with `list-style: none` in CSS while keeping the semantic list structure for screen readers.",
+    "syntax": "<ul>\n  <li>First item</li>\n  <li>Second item</li>\n</ul>",
+    "examples": [
+      {
+        "title": "Ordered Setup Steps",
+        "code": "<ol>\n  <li>Install Node.js</li>\n  <li>Run npm install</li>\n  <li>Start the server</li>\n</ol>",
+        "output": "Renders a numbered list from 1 to 3."
+      },
+      {
+        "title": "Nested Unordered List",
+        "code": "<ul>\n  <li>Frontend\n    <ul>\n      <li>React</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n</ul>",
+        "output": "Renders Frontend with indented sub-bullets React and CSS."
+      }
+    ],
+    "commonMistakes": [
+      "Placing <div> or <p> directly inside <ul> instead of inside <li>.",
+      "Using <br> tags and dash characters instead of real <ul>/<li> elements.",
+      "Using <ol> when the order of items has no meaning."
+    ],
+    "tags": ["html", "lists", "ul", "ol"],
+    "relatedTopics": ["html-semantic-tags", "html-tables"],
+    "quiz": [
+      {
+        "question": "Which element is used for a numbered list of steps?",
+        "options": ["<ul>", "<ol>", "<dl>", "<list>"],
+        "correctIndex": 1,
+        "explanation": "<ol> creates an ordered (numbered) list."
+      },
+      {
+        "question": "What are the only valid direct children of <ul> and <ol>?",
+        "options": ["<div>", "<p>", "<li>", "<span>"],
+        "correctIndex": 2,
+        "explanation": "List items (<li>) must be the direct children of <ul> or <ol>."
+      },
+      {
+        "question": "How do you remove default bullet points in CSS?",
+        "options": ["bullets: none;", "list-style: none;", "display: no-bullets;", "text-decoration: none;"],
+        "correctIndex": 1,
+        "explanation": "list-style: none removes bullets or numbers while keeping semantic HTML."
+      }
+    ]
+  },
+  {
+    "title": "HTML Links and Images",
+    "slug": "html-links-images",
+    "category": "html",
+    "group": "Media and Navigation",
+    "order": 7,
+    "difficulty": "beginner",
+    "summary": "Navigate between pages with anchor tags (<a>) and display accessible images with <img>.",
+    "keyPoints": [
+      "Use <a href='...'> for navigation and <button> for actions.",
+      "External links with target='_blank' should include rel='noopener noreferrer'.",
+      "Always provide descriptive alt text on <img> elements."
+    ],
+    "content": "## Creating Links with `<a>`\n\nThe anchor element `<a>` connects web pages together via its `href` attribute. Use descriptive link text like \"Read the Flexbox guide\" instead of vague text like \"Click here\". When opening an external site in a new tab with `target=\"_blank\"`, add `rel=\"noopener noreferrer\"` for security.\n\n### Displaying Images with `<img>`\n\nThe `<img>` tag is a void element (it has no closing tag) that requires `src` (the image path) and `alt` (alternative text). Screen readers read `alt` aloud, and browsers show it if the image fails to load. For purely decorative images, use an empty `alt=\"\"`.",
+    "syntax": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">Visit</a>\n<img src=\"logo.png\" alt=\"DevGuide logo\" />",
+    "examples": [
+      {
+        "title": "Internal and External Links",
+        "code": "<a href=\"/docs/css-flexbox\">Learn Flexbox</a>\n<a href=\"https://nodejs.org\" target=\"_blank\" rel=\"noopener noreferrer\">Node.js</a>",
+        "output": "Renders an internal link and a safe external link."
+      },
+      {
+        "title": "Accessible Image",
+        "code": "<img src=\"/images/diagram.png\" alt=\"Request flow from React to Express\" width=\"400\" />",
+        "output": "Displays the diagram with descriptive alt text."
+      }
+    ],
+    "commonMistakes": [
+      "Omitting the alt attribute on <img> tags.",
+      "Using target='_blank' without rel='noopener noreferrer'.",
+      "Using <a href='#'> instead of a <button> for JavaScript actions."
+    ],
+    "tags": ["html", "links", "images", "alt"],
+    "relatedTopics": ["html-accessibility-basics", "html-semantic-tags"],
+    "quiz": [
+      {
+        "question": "Which attribute provides text for screen readers when an image is used?",
+        "options": ["title", "src", "alt", "label"],
+        "correctIndex": 2,
+        "explanation": "The alt attribute describes the image for assistive technologies and broken image fallbacks."
+      },
+      {
+        "question": "What should you add alongside target='_blank' on external links?",
+        "options": ["rel='noopener noreferrer'", "type='external'", "download='true'", "async"],
+        "correctIndex": 0,
+        "explanation": "rel='noopener noreferrer' prevents the new tab from accessing window.opener."
+      },
+      {
+        "question": "Which element should trigger an in-page modal or form action?",
+        "options": ["<a>", "<button>", "<img>", "<span>"],
+        "correctIndex": 1,
+        "explanation": "Use <button> for actions and <a> for navigation to URLs."
+      }
+    ]
+  },
+  {
+    "title": "HTML Accessibility Basics",
+    "slug": "html-accessibility-basics",
+    "category": "html",
+    "group": "Accessibility",
+    "order": 8,
+    "difficulty": "intermediate",
+    "summary": "Make web pages usable with keyboards and screen readers using native HTML features.",
+    "keyPoints": [
+      "Prefer native interactive elements (<button>, <a>, <input>) over clickable <div>s.",
+      "Maintain a logical heading hierarchy (h1 -> h2 -> h3).",
+      "Use aria-label only when an element has no visible text, like an icon button."
+    ],
+    "content": "## Built-In Accessibility\n\nAccessibility (often shortened to a11y) ensures everyone—including people using keyboards, screen readers, or high-contrast modes—can use your site. The easiest way to build accessible apps is to use native HTML elements.\n\n### Headings and Focus\n\nUse one `<h1>` for the main page title, followed by `<h2>` and `<h3>` in order without skipping levels. Never remove focus outlines with `outline: none` unless you replace them with a clear `:focus-visible` style.\n\n### When to Use ARIA\n\nNative HTML handles most cases automatically. Use `aria-label` when a button only shows an icon or symbol (such as a `×` close button) so screen readers announce its purpose.",
+    "syntax": "<button type=\"button\" aria-label=\"Close dialog\">×</button>",
+    "examples": [
+      {
+        "title": "Icon Button with aria-label",
+        "code": "<button type=\"button\" aria-label=\"Toggle dark mode\">\n  🌙\n</button>",
+        "output": "Screen readers announce 'Toggle dark mode, button'."
+      },
+      {
+        "title": "Logical Heading Hierarchy",
+        "code": "<h1>JavaScript Arrays</h1>\n<h2>Using map()</h2>\n<h3>Syntax</h3>",
+        "output": "Creates a clear document outline for assistive navigation."
+      }
+    ],
+    "commonMistakes": [
+      "Adding onClick to a <div> instead of using a <button>.",
+      "Removing focus outlines with outline: none in CSS.",
+      "Skipping heading levels (jumping from <h1> straight to <h4>)."
+    ],
+    "tags": ["html", "accessibility", "a11y", "aria"],
+    "relatedTopics": ["html-semantic-tags", "html-forms"],
+    "quiz": [
+      {
+        "question": "When is aria-label most useful on a button?",
+        "options": ["On every button", "When the button only contains an icon or symbol", "Instead of type='submit'", "To style the button"],
+        "correctIndex": 1,
+        "explanation": "Icon-only buttons lack visible text, so aria-label gives them an accessible name."
+      },
+      {
+        "question": "Why should you use <button> instead of a clickable <div>?",
+        "options": ["<button> supports keyboard focus, Enter, and Space automatically", "<div> cannot have click events", "<button> loads faster", "<div> is deprecated"],
+        "correctIndex": 0,
+        "explanation": "Native <button> elements include keyboard support and the button role by default."
+      },
+      {
+        "question": "What is the best practice for CSS focus outlines?",
+        "options": ["Always hide them", "Keep a visible focus outline such as :focus-visible", "Only show them on mobile", "Use color: transparent"],
+        "correctIndex": 1,
+        "explanation": "Keyboard users rely on visible focus outlines to see where they are on the page."
+      }
+    ]
+  }
+]
+

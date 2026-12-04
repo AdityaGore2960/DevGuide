@@ -25,7 +25,7 @@ function RecentlyViewed() {
   return (
     <section className="card recent-section">
       <div className="recent-header">
-        <h2>Recently Viewed</h2>
+        <h2>Continue where you left off</h2>
         <button type="button" className="recent-clear-btn" onClick={handleClearClick}>
           Clear
         </button>

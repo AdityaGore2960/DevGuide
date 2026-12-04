@@ -195,6 +195,20 @@ LangFlow runs at `http://127.0.0.1:7860`. Copy your Flow ID (and API key if enab
 
 ---
 
+## Documentation Library
+
+- **Content Structure (`backend/data/docs/*.json`):** 48 topics (8 per category: `html`, `css`, `javascript`, `react`, `nodejs`, `mongodb`) with `difficulty`, `group`, `order`, `readTimeMinutes`, `status`, `keyPoints`, `content` (Markdown), `syntax`, 2 `examples`, 3 `commonMistakes`, `relatedTopics`, and 3 `quiz` questions.
+- **Navigation:** Collapsible `category -> group -> topics` tree sidebar (`GET /api/docs/tree`), breadcrumb trail (`Home > Category > Group > Title`), and **Previous / Next** buttons within each category.
+- **Search:** MongoDB `$text` search with a partial-word regex fallback (`GET /api/docs/search`), category/difficulty filters, pagination, `<mark>` highlighting, and `/` keyboard shortcut.
+- **Table of Contents & Layout:** Sticky `"On this page"` panel with scroll spy, `#` section copy links, thin top reading-progress bar, collapsible examples, **Print / Save as PDF** stylesheet, and a sandboxed **Try it** runner for HTML, CSS, and JavaScript.
+- **"Ask AI" Integration:** Shortcut buttons on `h2` sections, code examples, and **Quiz me** dispatch a `"devguide-ask"` custom event that opens `ChatWidget` with the current topic.
+- **Adding New Docs:**
+  - *Via JSON:* Add an entry to the category file in `backend/data/docs/`, run `npm run checkDocs` to validate, then `npm run seed`.
+  - *Via Admin UI:* Log in as an admin, open `/admin`, and use **Add New Doc** (supports `draft` and `published` statuses).
+- **Content Validation:** Run `npm run checkDocs` inside `backend/` to check for duplicate slugs, broken `relatedTopics`, missing summaries/examples, or invalid quiz `correctIndex` values.
+
+---
+
 ## Testing
 
 Run backend Jest + Supertest tests (requires a running MongoDB instance; uses `MONGO_URI_TEST` or `mongodb://127.0.0.1:27017/devguide_test`):

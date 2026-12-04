@@ -1,0 +1,443 @@
+[
+  {
+    "title": "Node.js Modules",
+    "slug": "nodejs-modules",
+    "category": "nodejs",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Organize backend code into separate files using CommonJS require() and module.exports.",
+    "keyPoints": [
+      "Every .js file in Node.js CommonJS is its own module with private scope.",
+      "Expose functions or objects with module.exports.",
+      "Import local files with relative paths like require('./config/db')."
+    ],
+    "content": "## Splitting Code Across Files\n\nKeeping an entire Express backend inside `server.js` quickly becomes hard to read. Node.js lets you split database config, models, controllers, and routes into focused files.\n\n### Exporting and Importing\n\nIn CommonJS, assign what you want to share to `module.exports` (either a single function/model or an object of functions). Load built-in or npm packages by name (`require('express')`) and local files by relative path (`require('./routes/docsRoutes')`).",
+    "syntax": "// math.js\nfunction add(a, b) { return a + b; }\nmodule.exports = { add };\n\n// app.js\nconst { add } = require('./math');",
+    "examples": [
+      {
+        "title": "Exporting Multiple Controller Functions",
+        "code": "function getHealth(req, res) {\n  res.json({ status: 'ok' });\n}\n\nmodule.exports = { getHealth };",
+        "output": "Allows routes to import { getHealth } using require()."
+      },
+      {
+        "title": "Importing a Built-in Module",
+        "code": "const path = require('path');\nconst fullPath = path.join(__dirname, 'data', 'docs.json');\nconsole.log(fullPath);",
+        "output": "Builds an OS-safe path using __dirname."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting ./ on local file imports (require('db') looks in node_modules).",
+      "Overwriting exports = ... instead of module.exports = ...",
+      "Creating circular require() loops between two files."
+    ],
+    "tags": ["nodejs", "modules", "commonjs", "require"],
+    "relatedTopics": ["nodejs-npm", "express-routing"],
+    "quiz": [
+      {
+        "question": "How do you import a local file named db.js in the same folder using CommonJS?",
+        "options": ["require('db')", "require('./db')", "import './db'", "include('db.js')"],
+        "correctIndex": 1,
+        "explanation": "Local files require a relative path starting with ./ or ../."
+      },
+      {
+        "question": "Which object is used to expose functions from a CommonJS module?",
+        "options": ["window.exports", "module.exports", "global.share", "export default"],
+        "correctIndex": 1,
+        "explanation": "module.exports defines what require() returns for that file."
+      },
+      {
+        "question": "What does __dirname represent in Node.js?",
+        "options": ["The root of the hard drive", "The directory path of the current module file", "The user's home folder", "The URL of the server"],
+        "correctIndex": 1,
+        "explanation": "__dirname is the absolute folder path containing the current script."
+      }
+    ]
+  },
+  {
+    "title": "Node.js File System",
+    "slug": "nodejs-file-system",
+    "category": "nodejs",
+    "group": "Core APIs",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Read and write files on the server asynchronously using fs/promises.",
+    "keyPoints": [
+      "Use fs/promises or fs.readFileSync in CLI scripts like seeders.",
+      "Pass 'utf8' encoding when reading text files so you get a string, not a Buffer.",
+      "Use path.join(__dirname, ...) so file paths work regardless of working directory."
+    ],
+    "content": "## Working with Files\n\nNode.js includes the built-in `fs` module for reading, writing, and checking files on disk. For scripts like `seed.js` or `checkDocs.js`, you can read JSON files, parse them with `JSON.parse()`, and process the data.\n\n### Encoding and Paths\n\nAlways pass `'utf8'` when reading text or JSON files; otherwise Node returns a raw binary `Buffer`. Combine `fs` with `path.join(__dirname, ...)` so your script finds files reliably even if run from a different folder.",
+    "syntax": "const fs = require('fs/promises');\nconst text = await fs.readFile('notes.txt', 'utf8');",
+    "examples": [
+      {
+        "title": "Reading and Parsing a JSON File",
+        "code": "const fs = require('fs');\nconst path = require('path');\n\nconst file = path.join(__dirname, 'html.json');\nconst docs = JSON.parse(fs.readFileSync(file, 'utf8'));\nconsole.log(docs.length);",
+        "output": "Logs the number of doc objects in html.json."
+      },
+      {
+        "title": "Writing a File with fs/promises",
+        "code": "const fs = require('fs/promises');\n\nasync function saveNote() {\n  await fs.writeFile('note.txt', 'Hello Node.js', 'utf8');\n}\nsaveNote();",
+        "output": "Creates note.txt containing 'Hello Node.js'."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting 'utf8' and getting a Buffer object instead of a string.",
+      "Hardcoding relative paths like './data/docs.json' without __dirname.",
+      "Using synchronous *Sync methods inside busy Express request handlers."
+    ],
+    "tags": ["nodejs", "fs", "files", "path"],
+    "relatedTopics": ["nodejs-modules", "js-async-await"],
+    "quiz": [
+      {
+        "question": "What does fs.readFile('a.txt') return if you omit 'utf8'?",
+        "options": ["A string", "A Buffer", "null", "An array"],
+        "correctIndex": 1,
+        "explanation": "Without an encoding argument, readFile returns a raw Buffer."
+      },
+      {
+        "question": "Why combine fs with path.join(__dirname, ...)?",
+        "options": ["To encrypt the file", "To build a path relative to the script's location across OSes", "To parse JSON automatically", "To speed up disk reads"],
+        "correctIndex": 1,
+        "explanation": "__dirname + path.join avoids broken relative paths when running from different directories."
+      },
+      {
+        "question": "Which fs API should you avoid inside high-traffic Express routes?",
+        "options": ["fs/promises", "Synchronous *Sync methods", "JSON.parse", "path.join"],
+        "correctIndex": 1,
+        "explanation": "Synchronous file calls block the Node.js event loop for all users."
+      }
+    ]
+  },
+  {
+    "title": "Node.js HTTP Basics",
+    "slug": "nodejs-http-basics",
+    "category": "nodejs",
+    "group": "Fundamentals",
+    "order": 3,
+    "difficulty": "beginner",
+    "summary": "Understand HTTP methods, status codes, headers, and JSON request/response bodies.",
+    "keyPoints": [
+      "HTTP methods express intent: GET (read), POST (create), PUT (update), DELETE (remove).",
+      "Status codes tell clients what happened (200, 201, 400, 401, 403, 404, 500).",
+      "Authorization: Bearer <token> carries JWTs in request headers."
+    ],
+    "content": "## Request and Response Cycle\n\nEvery API call from React to Express is an HTTP request containing a method, URL path, headers, and optional JSON body. Express sends back a status code, headers, and a JSON response.\n\n### Meaningful Status Codes\n\nReturn `200` for successful reads/updates, `201` when creating a new resource, `400` for validation errors, `401` when authentication is missing/invalid, `403` when a logged-in user lacks permission (such as non-admin on `/admin`), `404` when a doc is not found, and `500`/`503` for server or upstream errors.",
+    "syntax": "res.status(404).json({ message: 'Doc not found' });",
+    "examples": [
+      {
+        "title": "Returning 201 Created",
+        "code": "app.post('/api/items', function (req, res) {\n  res.status(201).json({ id: 1, name: req.body.name });\n});",
+        "output": "Responds with HTTP 201 and the created JSON object."
+      },
+      {
+        "title": "Reading an Authorization Header",
+        "code": "const header = req.headers.authorization || '';\nconst token = header.startsWith('Bearer ') ? header.slice(7) : '';",
+        "output": "Extracts the JWT string after 'Bearer '."
+      }
+    ],
+    "commonMistakes": [
+      "Returning 200 OK for validation errors instead of 400 Bad Request.",
+      "Confusing 401 Unauthorized (not logged in) with 403 Forbidden (logged in, not allowed).",
+      "Sending sensitive error stack traces to the browser in production."
+    ],
+    "tags": ["nodejs", "http", "status-codes", "rest"],
+    "relatedTopics": ["express-routing", "nodejs-error-handling"],
+    "quiz": [
+      {
+        "question": "Which HTTP status code means 'not logged in / missing valid token'?",
+        "options": ["400", "401", "403", "404"],
+        "correctIndex": 1,
+        "explanation": "401 indicates missing or invalid authentication."
+      },
+      {
+        "question": "Which status code should be returned when an authenticated non-admin accesses an admin route?",
+        "options": ["200", "401", "403", "500"],
+        "correctIndex": 2,
+        "explanation": "403 Forbidden means the server knows who you are, but you lack permission."
+      },
+      {
+        "question": "Which status code indicates a client sent invalid input (like an empty search query)?",
+        "options": ["201", "400", "404", "503"],
+        "correctIndex": 1,
+        "explanation": "400 Bad Request signals invalid client input."
+      }
+    ]
+  },
+  {
+    "title": "Node.js npm",
+    "slug": "nodejs-npm",
+    "category": "nodejs",
+    "group": "Fundamentals",
+    "order": 4,
+    "difficulty": "beginner",
+    "summary": "Manage packages, scripts, and dependencies with package.json and npm.",
+    "keyPoints": [
+      "package.json lists dependencies, devDependencies, and runnable scripts.",
+      "Install dev-only tools like nodemon and jest with --save-dev.",
+      "Never commit node_modules to Git; commit package.json and package-lock.json."
+    ],
+    "content": "## Managing Project Dependencies\n\n`npm` is Node's package manager. Running `npm install express` downloads Express into `node_modules` and records it in `package.json`. Development tools like `nodemon`, `jest`, and `supertest` belong under `devDependencies` (`npm install --save-dev`).\n\n### Custom Scripts\n\nThe `\"scripts\"` section of `package.json` defines shortcuts such as `npm run dev`, `npm run seed`, `npm run checkDocs`, and `npm test`. Always keep `node_modules` in `.gitignore` so anyone cloning your repo can restore exact versions with `npm install`.",
+    "syntax": "{\n  \"scripts\": {\n    \"start\": \"node server.js\",\n    \"dev\": \"nodemon server.js\"\n  }\n}",
+    "examples": [
+      {
+        "title": "Installing Production vs Dev Packages",
+        "code": "npm install express mongoose\nnpm install --save-dev nodemon jest supertest",
+        "output": "Adds runtime packages to dependencies and test/dev tools to devDependencies."
+      },
+      {
+        "title": "Running Custom Scripts",
+        "code": "npm run seed\nnpm test",
+        "output": "Executes the seed and test scripts defined in package.json."
+      }
+    ],
+    "commonMistakes": [
+      "Committing node_modules to GitHub.",
+      "Forgetting npm install after pulling new dependencies.",
+      "Running custom scripts without 'run' (e.g., npm seed instead of npm run seed)."
+    ],
+    "tags": ["nodejs", "npm", "package-json", "scripts"],
+    "relatedTopics": ["nodejs-modules", "nodejs-environment-variables"],
+    "quiz": [
+      {
+        "question": "Where are tools like nodemon and jest recorded when installed with --save-dev?",
+        "options": ["dependencies", "devDependencies", "scripts", "bin"],
+        "correctIndex": 1,
+        "explanation": "Development-only tools are stored under devDependencies."
+      },
+      {
+        "question": "Which folder should always be listed in .gitignore?",
+        "options": ["routes/", "controllers/", "node_modules/", "models/"],
+        "correctIndex": 2,
+        "explanation": "node_modules is huge and regenerated from package.json via npm install."
+      },
+      {
+        "question": "How do you run a custom script named checkDocs in package.json?",
+        "options": ["npm checkDocs", "npm run checkDocs", "node checkDocs", "npm start checkDocs"],
+        "correctIndex": 1,
+        "explanation": "Custom script names require 'npm run <name>'."
+      }
+    ]
+  },
+  {
+    "title": "Express Routing",
+    "slug": "express-routing",
+    "category": "nodejs",
+    "group": "Express",
+    "order": 5,
+    "difficulty": "beginner",
+    "summary": "Define modular URL endpoints, route parameters, and query strings in Express.",
+    "keyPoints": [
+      "Use express.Router() to group related endpoints in routes/ files.",
+      "Define static routes like /search BEFORE dynamic routes like /:slug.",
+      "Read URL params from req.params and query strings from req.query."
+    ],
+    "content": "## Organizing API Endpoints\n\nRouting maps an HTTP method and URL path to a controller function. Using `express.Router()` lets you keep `/api/docs`, `/api/auth`, `/api/bookmarks`, and `/api/progress` in separate route files.\n\n### Route Order Matters\n\nExpress matches routes from top to bottom. If `router.get('/:slug', ...)` is placed above `router.get('/search', ...)`, a request to `/api/docs/search` will treat `'search'` as a slug! Always register static paths like `/search` and `/categories` before `/:slug`.",
+    "syntax": "router.get('/search', docsController.searchDocs);\nrouter.get('/:slug', docsController.getDocBySlug);",
+    "examples": [
+      {
+        "title": "Reading Route Params and Query Strings",
+        "code": "app.get('/api/docs', function (req, res) {\n  const category = req.query.category;\n  res.json({ category: category || 'all' });\n});",
+        "output": "GET /api/docs?category=css returns { category: 'css' }."
+      },
+      {
+        "title": "Modular Router Mounted in server.js",
+        "code": "const express = require('express');\nconst router = express.Router();\nrouter.get('/health', function (req, res) {\n  res.json({ status: 'ok' });\n});\nmodule.exports = router;",
+        "output": "Exports a router that can be mounted with app.use('/api', router)."
+      }
+    ],
+    "commonMistakes": [
+      "Putting /:slug before /search or /categories in the router.",
+      "Forgetting app.use(express.json()) so req.body is undefined.",
+      "Sending two responses in one handler without using return."
+    ],
+    "tags": ["nodejs", "express", "routing", "api"],
+    "relatedTopics": ["express-middleware", "nodejs-http-basics"],
+    "quiz": [
+      {
+        "question": "Why must /search be defined before /:slug in Express?",
+        "options": ["Express sorts alphabetically", "Otherwise /:slug matches 'search' as a slug parameter", "/search is slower", "Dynamic routes only work at the bottom"],
+        "correctIndex": 1,
+        "explanation": "Express matches routes in registration order; /:slug matches any single segment."
+      },
+      {
+        "question": "Where are query parameters like ?q=promise stored on req?",
+        "options": ["req.params.q", "req.query.q", "req.body.q", "req.headers.q"],
+        "correctIndex": 1,
+        "explanation": "URL query string values are parsed into req.query."
+      },
+      {
+        "question": "Which middleware parses incoming JSON request bodies into req.body?",
+        "options": ["cors()", "express.json()", "express.static()", "dotenv.config()"],
+        "correctIndex": 1,
+        "explanation": "express.json() parses JSON payloads into req.body."
+      }
+    ]
+  },
+  {
+    "title": "Express Middleware",
+    "slug": "express-middleware",
+    "category": "nodejs",
+    "group": "Express",
+    "order": 6,
+    "difficulty": "intermediate",
+    "summary": "Intercept requests for CORS, JSON parsing, authentication, and rate limiting.",
+    "keyPoints": [
+      "Middleware functions receive (req, res, next).",
+      "Call next() to pass control to the next handler, or send a response to stop.",
+      "Chain middleware on routes, e.g. router.post('/', requireLogin, requireAdmin, createDoc)."
+    ],
+    "content": "## The Request Pipeline\n\nMiddleware functions sit between the incoming request and your final route controller. Global middleware like `cors()` and `express.json()` run on every request, while route middleware like `requireLogin`, `requireAdmin`, and `express-rate-limit` protect specific endpoints.\n\n### Controlling Flow with `next()`\n\nIf authentication succeeds in `requireLogin`, it attaches `req.user` and calls `next()`. If the token is missing or invalid, it returns `res.status(401).json(...)` without calling `next()`, blocking the route handler.",
+    "syntax": "function requireAdmin(req, res, next) {\n  if (!req.user || req.user.role !== 'admin') {\n    return res.status(403).json({ message: 'Admin access required' });\n  }\n  next();\n}",
+    "examples": [
+      {
+        "title": "Protecting an Admin Route",
+        "code": "router.delete('/:id', requireLogin, requireAdmin, docsController.deleteDoc);",
+        "output": "Runs requireLogin, then requireAdmin, then deleteDoc."
+      },
+      {
+        "title": "Rate Limiting Middleware",
+        "code": "const rateLimit = require('express-rate-limit');\nconst limiter = rateLimit({ windowMs: 60000, max: 10 });\nrouter.post('/chat', limiter, sendChat);",
+        "output": "Allows 10 requests per minute per IP and returns 429 on the 11th."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to call next() so the request hangs forever.",
+      "Calling next() after already sending res.status(401).json(...).",
+      "Putting requireAdmin before requireLogin (req.user is not set yet)."
+    ],
+    "tags": ["nodejs", "express", "middleware", "auth"],
+    "relatedTopics": ["express-routing", "nodejs-error-handling"],
+    "quiz": [
+      {
+        "question": "What happens if a middleware function neither sends a response nor calls next()?",
+        "options": ["Express returns 200 automatically", "The request hangs until it times out", "It skips to the next route", "Node restarts"],
+        "correctIndex": 1,
+        "explanation": "Without res.send/json or next(), Express never finishes the request."
+      },
+      {
+        "question": "In router.post('/', requireLogin, requireAdmin, createDoc), which runs first?",
+        "options": ["createDoc", "requireAdmin", "requireLogin", "They run in random order"],
+        "correctIndex": 2,
+        "explanation": "Express executes route middleware arguments from left to right."
+      },
+      {
+        "question": "What status code does express-rate-limit return when the limit is exceeded?",
+        "options": ["401", "403", "429", "503"],
+        "correctIndex": 2,
+        "explanation": "429 Too Many Requests is returned when a rate limit is hit."
+      }
+    ]
+  },
+  {
+    "title": "Node.js Environment Variables",
+    "slug": "nodejs-environment-variables",
+    "category": "nodejs",
+    "group": "Configuration",
+    "order": 7,
+    "difficulty": "beginner",
+    "summary": "Keep database URIs, JWT secrets, and API keys out of source code using .env and dotenv.",
+    "keyPoints": [
+      "Never hardcode secrets like MONGO_URI, JWT_SECRET, or API keys in code.",
+      "Load .env with require('dotenv').config() at startup.",
+      "Commit .env.example as a template and add .env to .gitignore."
+    ],
+    "content": "## Separating Secrets from Code\n\nSecrets such as database passwords, JWT signing keys, and LangFlow/OpenAI API keys should never be committed to Git. Instead, store them in a local `.env` file (ignored by `.gitignore`) and read them via `process.env`.\n\n### Local vs. Production\n\nLocally, `dotenv.config()` loads variables from `.env` into `process.env`. In production on Render or Vercel, you set those same keys directly in the hosting dashboard's Environment tab.",
+    "syntax": "require('dotenv').config();\nconst port = process.env.PORT || 5000;",
+    "examples": [
+      {
+        "title": "Reading MONGO_URI Safely",
+        "code": "const mongoUri = process.env.MONGO_URI;\nif (!mongoUri) {\n  throw new Error('MONGO_URI is not defined');\n}",
+        "output": "Fails loudly with a clear message if MONGO_URI is missing."
+      },
+      {
+        "title": "Sample .env.example Template",
+        "code": "PORT=5000\nMONGO_URI=mongodb://127.0.0.1:27017/devguide\nJWT_SECRET=change_me",
+        "output": "Documents required variables without exposing real secrets."
+      }
+    ],
+    "commonMistakes": [
+      "Committing .env to GitHub.",
+      "Reading process.env.PORT before calling dotenv.config().",
+      "Forgetting to update .env.example when adding a new required variable."
+    ],
+    "tags": ["nodejs", "env", "dotenv", "security"],
+    "relatedTopics": ["nodejs-npm", "express-middleware"],
+    "quiz": [
+      {
+        "question": "Which file should be committed to Git to document required environment variables?",
+        "options": [".env", ".env.example", "secrets.json", "node_modules"],
+        "correctIndex": 1,
+        "explanation": ".env.example shows variable names safely while .env stays ignored."
+      },
+      {
+        "question": "How do you read an environment variable named PORT in Node.js?",
+        "options": ["env.PORT", "process.env.PORT", "os.PORT", "config.PORT"],
+        "correctIndex": 1,
+        "explanation": "Node exposes environment variables on process.env."
+      },
+      {
+        "question": "When should dotenv.config() be called?",
+        "options": ["After app.listen()", "At the top of server.js before reading process.env", "Inside every controller", "Only in React"],
+        "correctIndex": 1,
+        "explanation": "Calling dotenv.config() early populates process.env before other modules use it."
+      }
+    ]
+  },
+  {
+    "title": "Node.js Error Handling",
+    "slug": "nodejs-error-handling",
+    "category": "nodejs",
+    "group": "Express",
+    "order": 8,
+    "difficulty": "intermediate",
+    "summary": "Handle async route failures cleanly with try/catch, ObjectId checks, and safe JSON errors.",
+    "keyPoints": [
+      "Wrap async controller logic in try/catch so unhandled rejections don't crash the server.",
+      "Validate mongoose.Types.ObjectId.isValid(id) before querying by _id.",
+      "Return clear JSON messages like { message: '...' } without leaking internal stack traces."
+    ],
+    "content": "## Resilient Backend Controllers\n\nIn Express 4, an unhandled error inside an `async` route handler will not automatically reach an error handler—it can hang the request or crash Node. Wrapping each controller body in `try/catch` keeps your server stable.\n\n### Validating IDs and External Calls\n\nCheck `mongoose.Types.ObjectId.isValid(id)` before calling `findById` so malformed IDs return `400` instead of a `500` `CastError`. When external services like LangFlow time out, return `503` with a friendly message and log details only on the server.",
+    "syntax": "if (!mongoose.Types.ObjectId.isValid(id)) {\n  return res.status(400).json({ message: 'Invalid doc ID' });\n}",
+    "examples": [
+      {
+        "title": "Controller try/catch Pattern",
+        "code": "async function getDoc(req, res) {\n  try {\n    const doc = await Doc.findOne({ slug: req.params.slug });\n    if (!doc) return res.status(404).json({ message: 'Doc not found' });\n    res.json(doc);\n  } catch (err) {\n    res.status(500).json({ message: 'Failed to load doc' });\n  }\n}",
+        "output": "Returns 404 when missing or 500 on unexpected database errors."
+      },
+      {
+        "title": "Upstream Service 503 Response",
+        "code": "catch (error) {\n  console.error('LangFlow error:', error.message);\n  res.status(503).json({ message: 'The assistant is unavailable right now.' });\n}",
+        "output": "Logs details on the server while showing a safe message to the client."
+      }
+    ],
+    "commonMistakes": [
+      "Sending error.stack or API keys in res.status(500).json(...).",
+      "Skipping ObjectId validation and getting CastError 500s.",
+      "Omitting try/catch in async Express 4 controllers."
+    ],
+    "tags": ["nodejs", "express", "error-handling", "validation"],
+    "relatedTopics": ["js-error-handling", "express-middleware"],
+    "quiz": [
+      {
+        "question": "Why check mongoose.Types.ObjectId.isValid(id) before findById(id)?",
+        "options": ["It speeds up MongoDB", "It prevents a Mongoose CastError 500 when given a malformed ID", "It hashes the ID", "It converts slugs to IDs"],
+        "correctIndex": 1,
+        "explanation": "Invalid ObjectId strings cause CastError unless validated first."
+      },
+      {
+        "question": "What should you NEVER include in a JSON error response to the browser?",
+        "options": ["A short message string", "API keys or internal stack traces", "HTTP status code", "Validation hint"],
+        "correctIndex": 1,
+        "explanation": "Leaking stack traces or secrets exposes internal architecture and credentials."
+      },
+      {
+        "question": "Which status code fits when an upstream service like LangFlow times out?",
+        "options": ["200", "400", "404", "503"],
+        "correctIndex": 3,
+        "explanation": "503 Service Unavailable indicates a temporary upstream failure."
+      }
+    ]
+  }
+]
+

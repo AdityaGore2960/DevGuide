@@ -40,8 +40,44 @@ const docSchema = new mongoose.Schema(
       },
     ],
     commonMistakes: [String],
+    keyPoints: [String],
+    quiz: [
+      {
+        question: { type: String },
+        options: [String],
+        correctIndex: { type: Number },
+        explanation: { type: String },
+      },
+    ],
     tags: [String],
     relatedTopics: [String],
+    difficulty: {
+      type: String,
+      enum: ['beginner', 'intermediate', 'advanced'],
+      default: 'beginner',
+    },
+    group: {
+      type: String,
+      default: '',
+      trim: true,
+    },
+    order: {
+      type: Number,
+      default: 0,
+    },
+    readTimeMinutes: {
+      type: Number,
+      default: 1,
+    },
+    status: {
+      type: String,
+      enum: ['draft', 'published'],
+      default: 'published',
+    },
+    views: {
+      type: Number,
+      default: 0,
+    },
   },
   {
     timestamps: true,

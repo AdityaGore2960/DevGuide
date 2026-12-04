@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { getDocBySlug, createDoc, updateDoc } from '../api';
+import { getAdminDocBySlug, createDoc, updateDoc } from '../api';
 import './DocFormPage.css';
 
 const EMPTY_EXAMPLES = [
@@ -18,11 +18,17 @@ function DocFormPage({ user }) {
   const [title, setTitle] = useState('');
   const [docSlug, setDocSlug] = useState('');
   const [category, setCategory] = useState('javascript');
+  const [difficulty, setDifficulty] = useState('beginner');
+  const [group, setGroup] = useState('');
+  const [order, setOrder] = useState(0);
+  const [status, setStatus] = useState('published');
   const [summary, setSummary] = useState('');
   const [content, setContent] = useState('');
   const [syntax, setSyntax] = useState('');
   const [tagsText, setTagsText] = useState('');
   const [relatedText, setRelatedText] = useState('');
+  const [mistakesText, setMistakesText] = useState('');
+  const [keyPointsText, setKeyPointsText] = useState('');
   const [examples, setExamples] = useState(EMPTY_EXAMPLES);
   const [loading, setLoading] = useState(isEdit);
   const [saving, setSaving] = useState(false);
@@ -40,16 +46,22 @@ function DocFormPage({ user }) {
       setLoading(true);
       setError('');
       try {
-        const data = await getDocBySlug(slug);
+        const data = await getAdminDocBySlug(slug);
         setDocId(data._id);
         setTitle(data.title || '');
         setDocSlug(data.slug || '');
         setCategory(data.category || 'javascript');
+        setDifficulty(data.difficulty || 'beginner');
+        setGroup(data.group || '');
+        setOrder(data.order || 0);
+        setStatus(data.status || 'published');
         setSummary(data.summary || '');
         setContent(data.content || '');
         setSyntax(data.syntax || '');
         setTagsText((data.tags || []).join(', '));
         setRelatedText((data.relatedTopics || []).join(', '));
+        setMistakesText((data.commonMistakes || []).join('\n'));
+        setKeyPointsText((data.keyPoints || []).join('\n'));
 
         const rows = [];
         for (let i = 0; i < 3; i++) {
@@ -93,11 +105,17 @@ function DocFormPage({ user }) {
       title: title,
       slug: docSlug,
       category: category,
+      difficulty: difficulty,
+      group: group,
+      order: Number(order) || 0,
+      status: status,
       summary: summary,
       content: content,
       syntax: syntax,
       tags: tagsText.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
       relatedTopics: relatedText.split(',').map(function (s) { return s.trim(); }).filter(Boolean),
+      commonMistakes: mistakesText.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
+      keyPoints: keyPointsText.split('\n').map(function (s) { return s.trim(); }).filter(Boolean),
       examples: cleanExamples,
     };
 
@@ -164,6 +182,33 @@ function DocFormPage({ user }) {
         </div>
 
         <div className="form-group">
+          <label className="form-label">Difficulty</label>
+          <select className="form-input" value={difficulty} onChange={function (e) { setDifficulty(e.target.value); }}>
+            <option value="beginner">beginner</option>
+            <option value="intermediate">intermediate</option>
+            <option value="advanced">advanced</option>
+          </select>
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Group (section inside category)</label>
+          <input className="form-input" value={group} onChange={function (e) { setGroup(e.target.value); }} />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Order (position in group)</label>
+          <input type="number" className="form-input" value={order} onChange={function (e) { setOrder(e.target.value); }} />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Status</label>
+          <select className="form-input" value={status} onChange={function (e) { setStatus(e.target.value); }}>
+            <option value="published">published</option>
+            <option value="draft">draft</option>
+          </select>
+        </div>
+
+        <div className="form-group">
           <label className="form-label">Summary</label>
           <input className="form-input" value={summary} onChange={function (e) { setSummary(e.target.value); }} />
         </div>
@@ -186,6 +231,16 @@ function DocFormPage({ user }) {
         <div className="form-group">
           <label className="form-label">Related Topics (comma-separated slugs)</label>
           <input className="form-input" value={relatedText} onChange={function (e) { setRelatedText(e.target.value); }} />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Common Mistakes (one per line)</label>
+          <textarea className="doc-form-textarea" value={mistakesText} onChange={function (e) { setMistakesText(e.target.value); }} />
+        </div>
+
+        <div className="form-group">
+          <label className="form-label">Key Points (one per line)</label>
+          <textarea className="doc-form-textarea" value={keyPointsText} onChange={function (e) { setKeyPointsText(e.target.value); }} />
         </div>
 
         <div className="form-group">

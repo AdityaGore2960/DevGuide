@@ -14,9 +14,12 @@ dotenv.config();
 
 const app = express();
 
-// Allow requests from the frontend client URL
-const clientUrl = process.env.CLIENT_URL || 'http://localhost:5173';
-app.use(cors({ origin: clientUrl }));
+// Allow requests from the frontend client URL (strip trailing slashes)
+const rawOrigins = process.env.CLIENT_URL || 'http://localhost:5173';
+const allowedOrigins = rawOrigins.split(',').map(function (url) {
+  return url.trim().replace(/\/+$/, '');
+});
+app.use(cors({ origin: allowedOrigins }));
 app.use(express.json());
 
 // Health check endpoint to verify the backend is running

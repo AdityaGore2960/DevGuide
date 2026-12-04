@@ -20,12 +20,37 @@ function ChatWidget({ user }) {
   const messagesEndRef = useRef(null);
   const location = useLocation();
 
+  // Clear saved history view if the user logs out
+  useEffect(function () {
+    if (!user) {
+      setShowHistory(false);
+      setHistory([]);
+    }
+  }, [user]);
+
   // Scroll to the newest message whenever messages or loading state changes
   useEffect(function () {
     if (messagesEndRef.current && !showHistory) {
       messagesEndRef.current.scrollIntoView({ behavior: 'smooth' });
     }
   }, [messages, loading, isOpen, showHistory]);
+
+  // Listen for "devguide-ask" custom events from doc shortcuts
+  useEffect(function () {
+    function handleAskEvent(event) {
+      const msg = event.detail && event.detail.message ? event.detail.message : '';
+      if (!msg.trim()) {
+        return;
+      }
+      setIsOpen(true);
+      submitMessage(msg);
+    }
+
+    window.addEventListener('devguide-ask', handleAskEvent);
+    return function () {
+      window.removeEventListener('devguide-ask', handleAskEvent);
+    };
+  }, [location.pathname, loading]);
 
   // Extract a readable topic name when viewing a /docs/:slug page
   function getCurrentTopic() {

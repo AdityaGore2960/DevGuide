@@ -1,0 +1,64 @@
+/* =========================================================
+   TABLE OF CONTENTS (ON THIS PAGE)
+   ========================================================= */
+.toc-panel {
+  width: 220px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 24px;
+  background-color: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 16px;
+}
+
+.toc-title {
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.toc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toc-item-sub {
+  padding-left: 12px;
+}
+
+.toc-link-btn {
+  background: none;
+  border: none;
+  border-left: 2px solid transparent;
+  padding: 5px 8px;
+  text-align: left;
+  width: 100%;
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: 0 8px 8px 0;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.toc-link-btn:hover {
+  color: var(--primary);
+}
+
+.toc-link-btn.active {
+  color: var(--primary);
+  font-weight: 700;
+  border-left: 2px solid var(--primary);
+}
+
+@media (max-width: 1100px) {
+  .toc-panel {
+    display: none;
+  }
+}

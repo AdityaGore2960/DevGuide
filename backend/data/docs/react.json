@@ -1,0 +1,443 @@
+[
+  {
+    "title": "React Components and Props",
+    "slug": "react-components-props",
+    "category": "react",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Split UI into reusable function components and pass data down using props.",
+    "keyPoints": [
+      "Component names must start with a capital letter (e.g., DocCard).",
+      "Props are read-only inputs passed from parent to child.",
+      "Keep each component small and focused on one responsibility."
+    ],
+    "content": "## Building Blocks of React\n\nA React component is a plain JavaScript function that returns JSX describing what should appear on screen. Breaking a page into components like `Header`, `Sidebar`, and `CodeBlock` keeps files short and easy to maintain.\n\n### Passing Data with Props\n\nParents pass data to children via attributes called props (for example `<CodeBlock code={snippet} language=\"javascript\" />`). Inside the child component, props arrive as an object parameter that you can destructure. Never modify props directly inside a child component.",
+    "syntax": "function Greeting({ name }) {\n  return <h1>Hello, {name}!</h1>;\n}",
+    "examples": [
+      {
+        "title": "Reusable Badge Component",
+        "code": "function CategoryBadge({ label }) {\n  return <span className=\"badge\">{label}</span>;\n}\n\n// Usage:\n// <CategoryBadge label=\"react\" />",
+        "output": "Renders a span displaying 'react'."
+      },
+      {
+        "title": "Passing Multiple Props",
+        "code": "function ProgressBar({ completed, total }) {\n  return <p>{completed} of {total} done</p>;\n}",
+        "output": "Displays '4 of 12 done' when completed=4 and total=12."
+      }
+    ],
+    "commonMistakes": [
+      "Starting a component name with a lowercase letter (React treats it as an HTML tag).",
+      "Trying to mutate a prop directly inside the child component.",
+      "Putting too many unrelated responsibilities in a single giant file."
+    ],
+    "tags": ["react", "components", "props", "jsx"],
+    "relatedTopics": ["react-usestate", "react-lifting-state-up"],
+    "quiz": [
+      {
+        "question": "Why must React component names start with an uppercase letter?",
+        "options": ["CSS requires it", "JSX treats lowercase tags as built-in HTML elements", "Vite fails otherwise", "Props only work on uppercase names"],
+        "correctIndex": 1,
+        "explanation": "React distinguishes custom components from HTML tags by the leading capital letter."
+      },
+      {
+        "question": "Can a child component modify its props directly?",
+        "options": ["Yes, anytime", "No, props are read-only", "Only numbers", "Only in useEffect"],
+        "correctIndex": 1,
+        "explanation": "Props are read-only inputs passed down from the parent."
+      },
+      {
+        "question": "How do you pass a numeric prop total=12 in JSX?",
+        "options": ["total='12'", "total={12}", "total:12", "total=(12)"],
+        "correctIndex": 1,
+        "explanation": "Curly braces pass JavaScript expressions like numbers or booleans."
+      }
+    ]
+  },
+  {
+    "title": "React useState",
+    "slug": "react-usestate",
+    "category": "react",
+    "group": "Hooks",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Store and update local component state inside React function components.",
+    "keyPoints": [
+      "useState returns [value, setValue].",
+      "Calling setValue schedules a re-render with the new state.",
+      "Never mutate arrays or objects in state; create a new copy."
+    ],
+    "content": "## Managing Local State\n\nWhenever a component needs to remember something that changes over time—like form input text, a loading flag, or whether a chat panel is open—use `useState`.\n\n### Immutable Updates\n\nWhen state holds an array or object, always pass a brand-new array or object to the setter function (for example `[...messages, newMsg]`). Mutating the existing array with `.push()` does not give React a new reference, so the UI may not re-render.",
+    "syntax": "const [count, setCount] = useState(0);",
+    "examples": [
+      {
+        "title": "Toggle Open/Closed State",
+        "code": "import { useState } from 'react';\n\nfunction PanelToggle() {\n  const [isOpen, setIsOpen] = useState(false);\n  return (\n    <button onClick={() => setIsOpen(!isOpen)}>\n      {isOpen ? 'Close' : 'Open'}\n    </button>\n  );\n}",
+        "output": "Toggles button label between 'Open' and 'Close' on click."
+      },
+      {
+        "title": "Appending to an Array in State",
+        "code": "const [items, setItems] = useState(['HTML']);\n\nfunction addCss() {\n  setItems([...items, 'CSS']);\n}",
+        "output": "Updates items to ['HTML', 'CSS'] without mutating the original array."
+      }
+    ],
+    "commonMistakes": [
+      "Mutating state directly with items.push(x) instead of [...items, x].",
+      "Expecting the state variable to have the new value on the very next line after setState.",
+      "Calling hooks conditionally inside an if statement."
+    ],
+    "tags": ["react", "hooks", "usestate", "state"],
+    "relatedTopics": ["react-useeffect", "react-forms"],
+    "quiz": [
+      {
+        "question": "What does useState(initialValue) return?",
+        "options": ["Only the value", "An array with [currentValue, setterFunction]", "A Promise", "An object { value, set }"],
+        "correctIndex": 1,
+        "explanation": "useState returns a two-element array: the current state and its setter."
+      },
+      {
+        "question": "How should you add an item to an array stored in React state?",
+        "options": ["items.push(newItem); setItems(items);", "setItems([...items, newItem]);", "items[items.length] = newItem;", "delete items[0];"],
+        "correctIndex": 1,
+        "explanation": "Creating a new array with spread ensures React detects the state change."
+      },
+      {
+        "question": "Can you call useState inside an if block?",
+        "options": ["Yes", "No, hooks must always be called at the top level of the component", "Only on initial render", "Only for booleans"],
+        "correctIndex": 1,
+        "explanation": "Hooks must be called in the exact same order on every render."
+      }
+    ]
+  },
+  {
+    "title": "React useEffect",
+    "slug": "react-useeffect",
+    "category": "react",
+    "group": "Hooks",
+    "order": 3,
+    "difficulty": "intermediate",
+    "summary": "Run side effects such as fetching API data, updating document.title, or setting timers.",
+    "keyPoints": [
+      "An empty dependency array [] runs the effect once when the component mounts.",
+      "Listing [slug] re-runs the effect whenever slug changes.",
+      "Return a cleanup function to clear timers or subscriptions."
+    ],
+    "content": "## Synchronizing with External Systems\n\n`useEffect` runs code after React updates the DOM. Common uses include loading docs from an Express API, restoring `localStorage` values, setting `document.title`, and debouncing search input.\n\n### Dependencies and Cleanup\n\nAlways pass a dependency array as the second argument. Use `[]` to run once on mount, or `[slug]` to re-fetch when a route parameter changes. When starting a `setTimeout` inside `useEffect`, return `function () { clearTimeout(timer); }` so old timers are cancelled if the user types again.",
+    "syntax": "useEffect(function () {\n  loadDoc(slug);\n}, [slug]);",
+    "examples": [
+      {
+        "title": "Fetching Data on Mount",
+        "code": "import { useState, useEffect } from 'react';\n\nfunction Categories() {\n  const [list, setList] = useState([]);\n  useEffect(function () {\n    document.title = 'DevGuide';\n  }, []);\n  return <div>{list.length}</div>;\n}",
+        "output": "Sets document.title once when the component mounts."
+      },
+      {
+        "title": "Debounced Timer with Cleanup",
+        "code": "useEffect(function () {\n  const timer = setTimeout(function () {\n    console.log('Searching:', query);\n  }, 400);\n  return function () {\n    clearTimeout(timer);\n  };\n}, [query]);",
+        "output": "Waits 400ms after the user stops typing before searching."
+      }
+    ],
+    "commonMistakes": [
+      "Omitting the dependency array completely and causing infinite fetch loops.",
+      "Making the useEffect callback itself async (define an inner async function instead).",
+      "Forgetting to clean up timers with clearTimeout."
+    ],
+    "tags": ["react", "hooks", "useeffect", "debounce"],
+    "relatedTopics": ["react-usestate", "js-async-await"],
+    "quiz": [
+      {
+        "question": "When does useEffect(fn, []) run?",
+        "options": ["On every render", "Once when the component mounts", "Never", "Only on state error"],
+        "correctIndex": 1,
+        "explanation": "An empty dependency array tells React to run the effect only after the first render."
+      },
+      {
+        "question": "Why should you return clearTimeout(timer) from a debounce useEffect?",
+        "options": ["To speed up React", "To cancel the previous timer when the user types again or unmounts", "To clear state", "It is required by JSX"],
+        "correctIndex": 1,
+        "explanation": "Cleanup cancels stale timers before the next effect runs."
+      },
+      {
+        "question": "How should you use async/await inside useEffect?",
+        "options": ["useEffect(async () => ...)", "Define an async function inside useEffect and call it", "Use await at the top level", "You cannot use async in React"],
+        "correctIndex": 1,
+        "explanation": "useEffect callbacks must return either nothing or a cleanup function, not a Promise."
+      }
+    ]
+  },
+  {
+    "title": "React Lists and Keys",
+    "slug": "react-lists-keys",
+    "category": "react",
+    "group": "Patterns",
+    "order": 4,
+    "difficulty": "beginner",
+    "summary": "Render arrays of items with .map() and assign stable key props.",
+    "keyPoints": [
+      "Use array.map() inside JSX to render a list of elements.",
+      "Every element returned by .map() needs a unique key prop.",
+      "Prefer stable IDs or slugs over array index when items can reorder or delete."
+    ],
+    "content": "## Rendering Collections\n\nDocumentation lists, search results, and category cards all come from arrays of data. In JSX, call `.map()` on the array and return a React element for each item.\n\n### Why Keys Matter\n\nReact uses the `key` prop to match each element between renders. Use a unique, stable identifier like `doc.slug` or `doc._id`. Avoid using the array `index` as a key if items can be added, removed, or filtered.",
+    "syntax": "{docs.map(function (doc) {\n  return <li key={doc.slug}>{doc.title}</li>;\n})}",
+    "examples": [
+      {
+        "title": "Rendering Doc Cards",
+        "code": "function DocList({ docs }) {\n  return (\n    <div>\n      {docs.map(function (doc) {\n        return <p key={doc.slug}>{doc.title}</p>;\n      })}\n    </div>\n  );\n}",
+        "output": "Renders one paragraph per doc using doc.slug as the key."
+      },
+      {
+        "title": "Empty List Fallback",
+        "code": "{docs.length === 0 ? <p>No docs found.</p> : docs.map(function (d) {\n  return <div key={d._id}>{d.title}</div>;\n})}",
+        "output": "Displays a friendly message when the array is empty."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting the key prop and getting a React console warning.",
+      "Using Math.random() as a key (forces React to recreate DOM nodes every render).",
+      "Putting the key on an inner child instead of the outermost element returned by map()."
+    ],
+    "tags": ["react", "lists", "keys", "map"],
+    "relatedTopics": ["js-arrays-map-filter-reduce", "react-conditional-rendering"],
+    "quiz": [
+      {
+        "question": "What is the best value to use as a key when rendering a list of docs?",
+        "options": ["Math.random()", "doc._id or doc.slug", "doc.summary", "Always 0"],
+        "correctIndex": 1,
+        "explanation": "Unique, stable identifiers like _id or slug help React track items accurately."
+      },
+      {
+        "question": "Where should the key prop be placed?",
+        "options": ["On the parent <ul>", "On the outermost element returned inside .map()", "On the last child", "In CSS"],
+        "correctIndex": 1,
+        "explanation": "Keys must sit directly on the element returned by .map()."
+      },
+      {
+        "question": "Which array method is used to transform data into JSX elements?",
+        "options": [".forEach()", ".map()", ".push()", ".join()"],
+        "correctIndex": 1,
+        "explanation": ".map() returns a new array of JSX elements, whereas .forEach() returns undefined."
+      }
+    ]
+  },
+  {
+    "title": "React Forms",
+    "slug": "react-forms",
+    "category": "react",
+    "group": "Patterns",
+    "order": 5,
+    "difficulty": "intermediate",
+    "summary": "Build controlled inputs and handle form submissions in React without page reloads.",
+    "keyPoints": [
+      "Bind input value to state and update it in onChange.",
+      "Call event.preventDefault() inside onSubmit to stop full-page reloads.",
+      "Disable the submit button while loading to prevent duplicate requests."
+    ],
+    "content": "## Controlled Components\n\nIn a controlled React form, React state is the single source of truth for every input's value. You pass `value={email}` and `onChange={(e) => setEmail(e.target.value)}` to the `<input>`.\n\n### Handling Submission\n\nAttach `onSubmit={handleSubmit}` to the `<form>` element (not `onClick` on the button) so pressing Enter works naturally. Call `event.preventDefault()` as the first line of your handler, then send the API request while tracking `loading` and `error` state.",
+    "syntax": "<form onSubmit={handleSubmit}>\n  <input value={email} onChange={(e) => setEmail(e.target.value)} />\n  <button type=\"submit\" disabled={loading}>Save</button>\n</form>",
+    "examples": [
+      {
+        "title": "Controlled Email Input",
+        "code": "const [email, setEmail] = useState('');\n\nfunction handleSubmit(event) {\n  event.preventDefault();\n  console.log('Submitted:', email);\n}",
+        "output": "Logs the email without refreshing the browser tab."
+      },
+      {
+        "title": "Showing Loading and Error State",
+        "code": "{error && <p className=\"error-text\">{error}</p>}\n<button type=\"submit\" disabled={loading}>\n  {loading ? 'Saving...' : 'Submit'}\n</button>",
+        "output": "Disables the button and shows 'Saving...' during submission."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting event.preventDefault() and causing the page to reload.",
+      "Passing value={email} without an onChange handler (makes the input read-only).",
+      "Not disabling the submit button while an API request is in flight."
+    ],
+    "tags": ["react", "forms", "controlled-inputs", "events"],
+    "relatedTopics": ["html-forms", "react-usestate"],
+    "quiz": [
+      {
+        "question": "Why do we call event.preventDefault() inside a React form's onSubmit handler?",
+        "options": ["To clear the inputs", "To stop the browser from reloading the page", "To validate email", "To focus the button"],
+        "correctIndex": 1,
+        "explanation": "Default HTML form submission reloads the page; preventDefault() keeps control in React."
+      },
+      {
+        "question": "What makes an input a 'controlled component' in React?",
+        "options": ["It uses a CSS class", "Its value comes from React state and updates via onChange", "It has required", "It uses ref"],
+        "correctIndex": 1,
+        "explanation": "Controlled inputs synchronize their value prop with React state."
+      },
+      {
+        "question": "Why attach the handler to <form onSubmit> instead of <button onClick>?",
+        "options": ["onClick doesn't work on buttons", "onSubmit handles both clicking the button and pressing Enter", "onSubmit is faster", "React requires it"],
+        "correctIndex": 1,
+        "explanation": "Form submission triggers when the user presses Enter inside an input or clicks Submit."
+      }
+    ]
+  },
+  {
+    "title": "React Conditional Rendering",
+    "slug": "react-conditional-rendering",
+    "category": "react",
+    "group": "Patterns",
+    "order": 6,
+    "difficulty": "beginner",
+    "summary": "Show loading, error, empty, or authenticated UI using if/else, &&, and ternaries.",
+    "keyPoints": [
+      "Use early returns (if (loading) return ...) for clean page states.",
+      "Use condition && <Element /> when you only want to render something if true.",
+      "Avoid nested ternaries; keep conditions flat and readable."
+    ],
+    "content": "## Rendering Based on State\n\nEvery data-fetching component has multiple states: loading, error, empty, and ready. Early returns make these states crystal clear without deeply nested JSX.\n\n### `&&` vs. Ternary\n\nUse `&&` for optional blocks (`{error && <p>{error}</p>}`). Be careful with numbers: `{items.length > 0 && ...}` is safer than `{items.length && ...}` because React renders the number `0` directly on screen if `items.length` is `0`.",
+    "syntax": "if (loading) {\n  return <p>Loading...</p>;\n}\nreturn <div>{data.title}</div>;",
+    "examples": [
+      {
+        "title": "Early Return for Loading and Error",
+        "code": "function StatusView({ loading, error, title }) {\n  if (loading) return <p>Loading...</p>;\n  if (error) return <p>{error}</p>;\n  return <h1>{title}</h1>;\n}",
+        "output": "Renders only one clear state at a time."
+      },
+      {
+        "title": "Safe Length Check with &&",
+        "code": "{docs.length > 0 && (\n  <ul>{docs.map((d) => <li key={d.slug}>{d.title}</li>)}</ul>\n)}",
+        "output": "Renders the list only when docs has at least 1 item (avoids printing '0')."
+      }
+    ],
+    "commonMistakes": [
+      "Writing {items.length && <List />} and seeing a stray '0' on screen when empty.",
+      "Nesting multiple ternary operators inside JSX.",
+      "Forgetting to handle the loading and error states."
+    ],
+    "tags": ["react", "conditional-rendering", "jsx", "loading"],
+    "relatedTopics": ["react-lists-keys", "react-components-props"],
+    "quiz": [
+      {
+        "question": "What happens in JSX if you write {0 && <p>Hi</p>}?",
+        "options": ["Nothing renders", "The number 0 renders on screen", "It throws an error", "It renders Hi"],
+        "correctIndex": 1,
+        "explanation": "0 is falsy, so && evaluates to 0, and React renders numbers."
+      },
+      {
+        "question": "Which pattern keeps loading and error checks cleanest at the top of a component?",
+        "options": ["Nested ternaries", "Early return if statements", "Switch inside CSS", "Global variables"],
+        "correctIndex": 1,
+        "explanation": "Early returns handle loading/error first and leave the main JSX unnested."
+      },
+      {
+        "question": "What does returning null from a React component do?",
+        "options": ["Crashes the app", "Renders nothing", "Renders 'null'", "Deletes the parent"],
+        "correctIndex": 1,
+        "explanation": "Returning null tells React to render nothing for that component."
+      }
+    ]
+  },
+  {
+    "title": "React Routing Basics",
+    "slug": "react-routing-basics",
+    "category": "react",
+    "group": "Navigation",
+    "order": 7,
+    "difficulty": "intermediate",
+    "summary": "Navigate between pages without reloading using BrowserRouter, Routes, Link, and useParams.",
+    "keyPoints": [
+      "Wrap the app in <BrowserRouter> and define paths inside <Routes>.",
+      "Use <Link to='/...'> instead of <a href> for internal navigation.",
+      "Read dynamic URL segments like :slug with useParams()."
+    ],
+    "content": "## Client-Side Routing\n\n`react-router-dom` maps URL paths to React page components without requesting a new HTML file from the server on each click. Wrap your app in `<BrowserRouter>`, then list `<Route path=\"...\" element={<Page />} />` inside `<Routes>`.\n\n### Dynamic Parameters and Navigation\n\nRoutes like `/docs/:slug` or `/category/:name` capture dynamic values from the URL, which you read with `useParams()`. Use `<Link>` for clickable links and `useNavigate()` when redirecting after an action such as login or pressing Enter in a search bar.",
+    "syntax": "<Routes>\n  <Route path=\"/\" element={<HomePage />} />\n  <Route path=\"/docs/:slug\" element={<DocPage />} />\n</Routes>",
+    "examples": [
+      {
+        "title": "Reading a Route Parameter",
+        "code": "import { useParams } from 'react-router-dom';\n\nfunction DocPage() {\n  const { slug } = useParams();\n  return <h1>Topic: {slug}</h1>;\n}",
+        "output": "Displays the slug from /docs/:slug."
+      },
+      {
+        "title": "Programmatic Navigation",
+        "code": "import { useNavigate } from 'react-router-dom';\n\nfunction RedirectButton() {\n  const navigate = useNavigate();\n  return <button onClick={() => navigate('/')}>Go Home</button>;\n}",
+        "output": "Navigates to '/' without a full page refresh."
+      }
+    ],
+    "commonMistakes": [
+      "Using <a href='/docs/x'> for internal routes and triggering a full page reload.",
+      "Calling useLocation() or useNavigate() outside <BrowserRouter>.",
+      "Forgetting a catch-all <Route path='*' element={<NotFoundPage />} />."
+    ],
+    "tags": ["react", "router", "routing", "navigation"],
+    "relatedTopics": ["react-components-props", "react-useeffect"],
+    "quiz": [
+      {
+        "question": "Which component should you use for internal links in React Router?",
+        "options": ["<a href>", "<Link to>", "<Route to>", "<Nav>"],
+        "correctIndex": 1,
+        "explanation": "<Link to='...'> updates the URL and renders the matching route without a page reload."
+      },
+      {
+        "question": "Which hook reads the :slug parameter from /docs/:slug?",
+        "options": ["useLocation()", "useParams()", "useNavigate()", "useState()"],
+        "correctIndex": 1,
+        "explanation": "useParams() returns an object of URL route parameters."
+      },
+      {
+        "question": "What does path='*' match in <Routes>?",
+        "options": ["Only the home page", "Any unmatched URL (404 fallback)", "Only /admin", "External URLs"],
+        "correctIndex": 1,
+        "explanation": "A wildcard '*' route catches any path not matched by earlier routes."
+      }
+    ]
+  },
+  {
+    "title": "React Lifting State Up",
+    "slug": "react-lifting-state-up",
+    "category": "react",
+    "group": "Patterns",
+    "order": 8,
+    "difficulty": "intermediate",
+    "summary": "Share state between sibling components by moving it to their closest common parent.",
+    "keyPoints": [
+      "When two components need the same data (like user in Header and DocPage), lift state up.",
+      "Store the shared state in the parent (such as App.jsx).",
+      "Pass the value and update handler down as props."
+    ],
+    "content": "## Sharing State Without Complexity\n\nSuppose `LoginPage` logs a user in, and `Header` needs to immediately show the user's name and a `Logout` button. Because `LoginPage` and `Header` are siblings, neither can directly update the other's local state.\n\n### Moving State to the Parent\n\nThe simplest solution is lifting state up to their common parent (`App.jsx`). `App` holds `[user, setUser]` and passes `onLogin` to `LoginPage`, `user` + `onLogout` to `Header`, and `user` to `DocPage` and `ChatWidget`.",
+    "syntax": "function App() {\n  const [user, setUser] = useState(null);\n  return <Header user={user} onLogout={() => setUser(null)} />;\n}",
+    "examples": [
+      {
+        "title": "Parent Passing State and Handler",
+        "code": "function App() {\n  const [user, setUser] = useState(null);\n  function handleLogin(u) { setUser(u); }\n  return (\n    <div>\n      <Header user={user} />\n      <LoginPage onLogin={handleLogin} />\n    </div>\n  );\n}",
+        "output": "Header updates immediately when LoginPage calls onLogin(user)."
+      },
+      {
+        "title": "Child Calling Parent Callback",
+        "code": "function LogoutButton({ onLogout }) {\n  return <button onClick={onLogout}>Logout</button>;\n}",
+        "output": "Triggers the parent's logout handler when clicked."
+      }
+    ],
+    "commonMistakes": [
+      "Duplicating the same user state in both Header and App so they get out of sync.",
+      "Forgetting to pass the updated handler down as a prop.",
+      "Jumping to heavy global state libraries before trying simple props."
+    ],
+    "tags": ["react", "state", "props", "architecture"],
+    "relatedTopics": ["react-components-props", "react-usestate"],
+    "quiz": [
+      {
+        "question": "How do two sibling components share and update the same state cleanly?",
+        "options": ["Duplicate useState in both", "Lift the state up to their closest common parent and pass props", "Use document.querySelector", "Reload the page"],
+        "correctIndex": 1,
+        "explanation": "Lifting state up keeps a single source of truth in the parent component."
+      },
+      {
+        "question": "How does a child component notify its parent to update lifted state?",
+        "options": ["By mutating props.user", "By calling a callback function passed via props", "By editing parent's file", "By calling useEffect"],
+        "correctIndex": 1,
+        "explanation": "Parents pass callback props (like onLogin or onLogout) that children invoke."
+      },
+      {
+        "question": "Where does shared user state live in DevGuide?",
+        "options": ["Sidebar.jsx", "App.jsx", "CodeBlock.jsx", "api.js"],
+        "correctIndex": 1,
+        "explanation": "App.jsx holds user state and passes it to Header, pages, and ChatWidget."
+      }
+    ]
+  }
+]
+

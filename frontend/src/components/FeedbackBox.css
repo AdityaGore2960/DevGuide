@@ -16,25 +16,26 @@
 }
 
 .feedback-btn {
-  background-color: var(--color-background);
-  color: var(--color-text);
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  padding: 6px 14px;
+  background-color: var(--card);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-family: inherit;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
 }
 
 .feedback-btn.active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: var(--color-btn-text);
+  background-color: var(--primary);
+  border-color: var(--primary);
+  color: #FFFFFF;
 }
 
 .feedback-counts {
   font-size: 15px;
-  color: var(--color-muted);
+  color: var(--text-muted);
   margin-top: 8px;
 }
 
@@ -48,12 +49,17 @@
 .feedback-comment-input {
   flex: 1;
   min-width: 200px;
-  padding: 8px 10px;
+  padding: 8px 14px;
+  font-family: inherit;
   font-size: 15px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  background-color: var(--color-background);
-  color: var(--color-text);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background-color: var(--card);
+  color: var(--text);
+}
+
+.feedback-comment-input:focus {
+  border-color: var(--primary);
 }
 
 .feedback-saved {

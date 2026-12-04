@@ -9,8 +9,10 @@ const Feedback = require('../models/Feedback');
 dotenv.config();
 
 let token = '';
+let adminToken = '';
 let docId = '';
 let docSlug = 'test-js-promises';
+let draftSlug = 'test-draft-doc';
 
 beforeAll(async function () {
   process.env.JWT_SECRET = process.env.JWT_SECRET || 'test_jwt_secret';
@@ -25,15 +27,39 @@ beforeAll(async function () {
     title: 'Test JS Promises',
     slug: docSlug,
     category: 'javascript',
-    summary: 'Test summary',
+    group: 'Async',
+    order: 1,
+    difficulty: 'intermediate',
+    status: 'published',
+    summary: 'Test summary for promises',
     content: 'Test content',
   });
   docId = doc._id.toString();
 
-  const res = await request(app)
+  await Doc.create({
+    title: 'Test Draft Topic',
+    slug: draftSlug,
+    category: 'javascript',
+    group: 'Async',
+    order: 2,
+    status: 'draft',
+    summary: 'Draft summary',
+    content: 'Draft content',
+  });
+
+  const userRes = await request(app)
     .post('/api/auth/register')
     .send({ name: 'Test User', email: 'test@example.com', password: 'password123' });
-  token = res.body.token;
+  token = userRes.body.token;
+
+  const adminRes = await request(app)
+    .post('/api/auth/register')
+    .send({ name: 'Admin User', email: 'admin@example.com', password: 'password123' });
+  await User.updateOne({ email: 'admin@example.com' }, { role: 'admin' });
+  const adminLogin = await request(app)
+    .post('/api/auth/login')
+    .send({ email: 'admin@example.com', password: 'password123' });
+  adminToken = adminLogin.body.token;
 }, 15000);
 
 afterAll(async function () {
@@ -108,3 +134,55 @@ describe('Progress API', function () {
   });
 });
 
+describe('Docs Library API', function () {
+  test('draft docs are hidden from public routes', async function () {
+    const listRes = await request(app).get('/api/docs');
+    expect(listRes.statusCode).toBe(200);
+    const slugs = listRes.body.map(function (d) { return d.slug; });
+    expect(slugs).toContain(docSlug);
+    expect(slugs).not.toContain(draftSlug);
+
+    const detailRes = await request(app).get('/api/docs/' + draftSlug);
+    expect(detailRes.statusCode).toBe(404);
+  });
+
+  test('partial word search finds matching published docs', async function () {
+    const res = await request(app).get('/api/docs/search?q=prom');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.results.length).toBeGreaterThan(0);
+    expect(res.body.results[0].slug).toBe(docSlug);
+  });
+
+  test('search pagination respects limit and page', async function () {
+    const res = await request(app).get('/api/docs/search?q=test&limit=1&page=1');
+    expect(res.statusCode).toBe(200);
+    expect(res.body.results.length).toBe(1);
+    expect(res.body.page).toBe(1);
+    expect(res.body.totalPages).toBeGreaterThanOrEqual(1);
+  });
+
+  test('tree route returns category -> group -> topics shape', async function () {
+    const res = await request(app).get('/api/docs/tree');
+    expect(res.statusCode).toBe(200);
+    expect(Array.isArray(res.body)).toBe(true);
+    expect(res.body[0].category).toBe('javascript');
+    expect(Array.isArray(res.body[0].groups)).toBe(true);
+    expect(res.body[0].groups[0].topics[0].slug).toBe(docSlug);
+  });
+
+  test('readTimeMinutes is calculated automatically from content length', async function () {
+    const words = new Array(450).fill('word').join(' ');
+    const res = await request(app)
+      .post('/api/docs')
+      .set('Authorization', 'Bearer ' + adminToken)
+      .send({
+        title: 'Long Read Doc',
+        slug: 'long-read-doc',
+        category: 'javascript',
+        content: words,
+      });
+
+    expect(res.statusCode).toBe(201);
+    expect(res.body.readTimeMinutes).toBe(3);
+  });
+});

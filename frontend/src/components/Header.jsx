@@ -9,7 +9,7 @@ function Header({ user, onLogout }) {
     <header className="header">
       <div className="header-inner">
         <Link to="/" className="header-logo">
-          DevGuide
+          <span className="logo-accent">D</span>evGuide
         </Link>
         <SearchBar />
         <nav className="header-nav">
@@ -19,10 +19,10 @@ function Header({ user, onLogout }) {
           <ThemeToggle />
           {!user && (
             <>
-              <Link to="/login" className="header-link">
+              <Link to="/login" className="btn-outline header-auth-btn">
                 Login
               </Link>
-              <Link to="/register" className="header-link">
+              <Link to="/register" className="btn-primary header-auth-btn">
                 Register
               </Link>
             </>

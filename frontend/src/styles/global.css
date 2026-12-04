@@ -1,53 +1,98 @@
+/* =========================================================
+   1. DESIGN TOKENS (LIGHT & WARM DARK THEME)
+   ========================================================= */
 :root {
-  --color-primary: #2563EB;
-  --color-background: #F8FAFC;
-  --color-card: #FFFFFF;
-  --color-text: #1E293B;
-  --color-border: #E2E8F0;
-  --color-muted: #64748B;
-  --color-text-secondary: #475569;
-  --color-code-bg: #0F172A;
-  --color-code-header: #1E293B;
-  --color-code-text: #F8FAFC;
+  --bg: #FFFBF7;
+  --bg-soft: #FFF3EA;
+  --card: #FFFFFF;
+  --card-gradient: linear-gradient(145deg, #FFF1E8 0%, #FFFBF7 100%);
+  --primary: #FF7A3D;
+  --primary-hover: #F26A2B;
+  --primary-soft: #FFE6D8;
+  --text: #0B0B0B;
+  --text-muted: #4B4B4B;
+  --border: #FFD2BA;
+  --border-strong: #FF9F73;
+  --dot-orange: #FF7A3D;
+  --dot-purple: #7C5CFF;
+  --dot-violet: #A855F7;
+  --dot-magenta: #D946EF;
+  --shadow-soft: 0 8px 30px rgba(255, 122, 61, 0.12);
+
+  /* Legacy variable mappings for existing component/page CSS */
+  --color-primary: var(--primary);
+  --color-background: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-border: var(--border);
+  --color-muted: var(--text-muted);
+  --color-text-secondary: var(--text-muted);
+  --color-code-bg: #1A1512;
+  --color-code-header: #241D18;
+  --color-code-text: #FFF4EC;
   --color-btn-text: #FFFFFF;
   --color-danger: #DC2626;
   --color-success: #15803D;
-  --color-badge-bg: #DBEAFE;
-  --color-bookmark-bg: #FEF3C7;
-  --color-bookmark-border: #F59E0B;
-  --color-bookmark-text: #92400E;
-  --code-keyword: #93C5FD;
-  --code-string: #86EFAC;
-  --code-number: #FCD34D;
-  --code-comment: #94A3B8;
-  --code-function: #C4B5FD;
+  --color-badge-bg: var(--primary-soft);
+  --color-bookmark-bg: var(--primary-soft);
+  --color-bookmark-border: var(--border-strong);
+  --color-bookmark-text: var(--primary-hover);
+  --code-keyword: #FF9F73;
+  --code-string: #9AE6B4;
+  --code-number: #B794F4;
+  --code-comment: #8A7B70;
+  --code-function: #FFD27A;
+  --diff-beginner-bg: #DCFCE7;
+  --diff-beginner-text: #166534;
+  --diff-intermediate-bg: #FEF9C3;
+  --diff-intermediate-text: #854D0E;
+  --diff-advanced-bg: #FEE2E2;
+  --diff-advanced-text: #991B1B;
 }
 
 [data-theme="dark"] {
-  --color-primary: #60A5FA;
-  --color-background: #0F172A;
-  --color-card: #1E293B;
-  --color-text: #E2E8F0;
-  --color-border: #334155;
-  --color-muted: #94A3B8;
-  --color-text-secondary: #CBD5E1;
-  --color-code-bg: #020617;
-  --color-code-header: #0F172A;
-  --color-code-text: #E2E8F0;
-  --color-btn-text: #0F172A;
+  --bg: #17120F;
+  --bg-soft: #221A15;
+  --card: #1F1814;
+  --card-gradient: linear-gradient(145deg, #2A1D16 0%, #1F1814 100%);
+  --primary: #FF8A52;
+  --primary-hover: #FF9D6E;
+  --primary-soft: #3A2519;
+  --text: #FFF4EC;
+  --text-muted: #CDBFB5;
+  --border: #3D2C22;
+  --border-strong: #7A4A30;
+  --shadow-soft: 0 8px 30px rgba(0, 0, 0, 0.4);
+
+  /* Legacy dark variable mappings */
+  --color-primary: var(--primary);
+  --color-background: var(--bg);
+  --color-card: var(--card);
+  --color-text: var(--text);
+  --color-border: var(--border);
+  --color-muted: var(--text-muted);
+  --color-text-secondary: var(--text-muted);
+  --color-code-bg: #1A1512;
+  --color-code-header: #241D18;
+  --color-code-text: #FFF4EC;
+  --color-btn-text: #17120F;
   --color-danger: #F87171;
   --color-success: #4ADE80;
-  --color-badge-bg: #1E3A8A;
-  --color-bookmark-bg: #451A03;
-  --color-bookmark-border: #D97706;
-  --color-bookmark-text: #FDE68A;
-  --code-keyword: #93C5FD;
-  --code-string: #86EFAC;
-  --code-number: #FCD34D;
-  --code-comment: #94A3B8;
-  --code-function: #C4B5FD;
+  --color-badge-bg: var(--primary-soft);
+  --color-bookmark-bg: var(--primary-soft);
+  --color-bookmark-border: var(--border-strong);
+  --color-bookmark-text: var(--primary-hover);
+  --diff-beginner-bg: #14532D;
+  --diff-beginner-text: #BBF7D0;
+  --diff-intermediate-bg: #713F12;
+  --diff-intermediate-text: #FEF08A;
+  --diff-advanced-bg: #7F1D1D;
+  --diff-advanced-text: #FECACA;
 }
 
+/* =========================================================
+   2. BASE & TYPOGRAPHY
+   ========================================================= */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -55,16 +100,50 @@
 }
 
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  background-color: var(--color-background);
-  color: var(--color-text);
-  font-size: 18px;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 16px;
   line-height: 1.6;
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+::selection {
+  background-color: var(--primary-soft);
+  color: var(--text);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--primary);
+}
+
+h1, h2, h3, h4 {
+  color: var(--text);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+h2, h3, h4 {
+  font-weight: 700;
+}
+
 a {
-  color: var(--color-primary);
+  color: var(--primary);
   text-decoration: none;
 }
 
@@ -77,15 +156,18 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
+/* =========================================================
+   3. LAYOUT & REUSABLE UTILITIES
+   ========================================================= */
 .app-layout {
   display: flex;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 24px 16px;
+  padding: 32px 16px;
   gap: 24px;
   align-items: flex-start;
 }
@@ -96,47 +178,94 @@ select:focus-visible {
 }
 
 .card {
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 20px;
+  background: var(--card-gradient);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: var(--shadow-soft);
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
 
 .doc-card {
   display: block;
-  background-color: var(--color-card);
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  padding: 20px;
-  color: var(--color-text);
-  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  background: var(--card-gradient);
+  border: 1px solid var(--border-strong);
+  border-radius: 24px;
+  padding: 20px 24px;
+  color: var(--text);
+  box-shadow: var(--shadow-soft);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .doc-card:hover {
-  border-color: var(--color-primary);
+  border-color: var(--primary);
+  transform: translateY(-2px);
   text-decoration: none;
 }
 
-.btn {
-  background-color: var(--color-primary);
-  color: var(--color-btn-text);
+.btn,
+.btn-primary {
+  display: inline-block;
+  background-color: var(--primary);
+  color: #FFFFFF;
   border: none;
-  border-radius: 6px;
-  padding: 12px 20px;
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: inherit;
   font-size: 16px;
-  font-weight: 600;
+  font-weight: 700;
   cursor: pointer;
-  transition: opacity 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.15s ease;
 }
 
-.btn:hover:not(:disabled) {
-  opacity: 0.9;
+.btn-primary {
+  padding: 14px 28px;
 }
 
-.btn:disabled {
+.btn:hover:not(:disabled),
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--primary-hover);
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.btn:disabled,
+.btn-primary:disabled {
   opacity: 0.6;
   cursor: not-allowed;
+}
+
+.btn-outline {
+  display: inline-block;
+  background-color: transparent;
+  color: var(--text);
+  border: 1.5px solid var(--text);
+  border-radius: 999px;
+  padding: 12px 24px;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.btn-outline:hover {
+  background-color: var(--primary-soft);
+  text-decoration: none;
+}
+
+.tag {
+  display: inline-block;
+  background-color: var(--primary-soft);
+  color: var(--primary);
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.accent-text {
+  color: var(--primary);
 }
 
 .error-text {
@@ -145,10 +274,13 @@ select:focus-visible {
 }
 
 .loading-text {
-  color: var(--color-muted);
+  color: var(--text-muted);
   margin-top: 12px;
 }
 
+/* =========================================================
+   4. FORMS
+   ========================================================= */
 .auth-card {
   max-width: 440px;
 }
@@ -162,20 +294,76 @@ select:focus-visible {
 
 .form-label {
   font-weight: 600;
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .form-input {
-  padding: 10px 12px;
+  padding: 10px 14px;
+  font-family: inherit;
   font-size: 16px;
-  border: 1px solid var(--color-border);
-  border-radius: 6px;
-  color: var(--color-text);
-  background-color: var(--color-card);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--text);
+  background-color: var(--card);
 }
 
+.form-input:focus {
+  border-color: var(--primary);
+}
+
+/* =========================================================
+   5. RESPONSIVE & PRINT
+   ========================================================= */
 @media (max-width: 768px) {
   .app-layout {
     flex-direction: column;
+    padding: 20px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    transform: none !important;
+  }
+}
+
+@media print {
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  .header,
+  .sidebar,
+  .toc-panel,
+  .chat-fab,
+  .chat-box,
+  .reading-progress-bar,
+  .doc-user-actions,
+  .print-btn,
+  .copy-btn,
+  .feedback-box,
+  .doc-prev-next,
+  .bookmark-hint,
+  .examples-toggle-all,
+  .ask-ai-mini-btn,
+  .md-ask-btn {
+    display: none !important;
+  }
+
+  .app-layout {
+    display: block;
+    max-width: 100%;
+    padding: 0;
+  }
+
+  .card {
+    background: none;
+    box-shadow: none;
+    border: none;
+    padding: 0;
   }
 }

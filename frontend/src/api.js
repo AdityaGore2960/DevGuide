@@ -1,6 +1,21 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '');
+
+// Retry once after 3 seconds on Render cold-start 503 responses
+axios.interceptors.response.use(null, async function (error) {
+  const config = error.config;
+  const status = error.response ? error.response.status : 0;
+  const isChat = config && config.url && config.url.includes('/api/chat');
+  if (status === 503 && !isChat && config && !config._retry) {
+    config._retry = true;
+    await new Promise(function (resolve) {
+      setTimeout(resolve, 3000);
+    });
+    return axios(config);
+  }
+  return Promise.reject(error);
+});
 
 // Build Authorization header if a JWT token exists in localStorage
 function getAuthHeaders() {
@@ -23,6 +38,32 @@ export async function getCategories() {
   return response.data;
 }
 
+// Fetch the category -> group -> topics navigation tree
+export async function getDocsTree() {
+  const response = await axios.get(API_BASE_URL + '/api/docs/tree');
+  return response.data;
+}
+
+// Fetch beginner-level docs
+export async function getBeginnerDocs() {
+  const response = await axios.get(API_BASE_URL + '/api/docs', {
+    params: { difficulty: 'beginner' },
+  });
+  return response.data;
+}
+
+// Fetch the 6 most popular docs
+export async function getPopularDocs() {
+  const response = await axios.get(API_BASE_URL + '/api/docs/popular');
+  return response.data;
+}
+
+// Fetch the 6 most recently added docs
+export async function getLatestDocs() {
+  const response = await axios.get(API_BASE_URL + '/api/docs/latest');
+  return response.data;
+}
+
 // Fetch all docs belonging to a specific category
 export async function getDocsByCategory(category) {
   const response = await axios.get(API_BASE_URL + '/api/docs', {
@@ -37,10 +78,24 @@ export async function getDocBySlug(slug) {
   return response.data;
 }
 
-// Search docs by keyword query
-export async function searchDocs(query) {
+// Search docs by keyword query with optional filters and pagination
+export async function searchDocs(query, options) {
+  const opts = options || {};
+  const params = { q: query };
+  if (opts.category) {
+    params.category = opts.category;
+  }
+  if (opts.difficulty) {
+    params.difficulty = opts.difficulty;
+  }
+  if (opts.page) {
+    params.page = opts.page;
+  }
+  if (opts.limit) {
+    params.limit = opts.limit;
+  }
   const response = await axios.get(API_BASE_URL + '/api/docs/search', {
-    params: { q: query },
+    params: params,
   });
   return response.data;
 }
@@ -75,6 +130,23 @@ export async function getMe() {
 // Fetch all docs without a category filter
 export async function getAllDocs() {
   const response = await axios.get(API_BASE_URL + '/api/docs');
+  return response.data;
+}
+
+// Fetch all docs including drafts for the admin dashboard (paginated)
+export async function getAdminDocs(page, limit) {
+  const response = await axios.get(API_BASE_URL + '/api/docs/admin/all', {
+    params: { page: page || 1, limit: limit || 10 },
+    headers: getAuthHeaders(),
+  });
+  return response.data;
+}
+
+// Fetch a single doc (including drafts) by slug for admin editing
+export async function getAdminDocBySlug(slug) {
+  const response = await axios.get(API_BASE_URL + '/api/docs/admin/' + slug, {
+    headers: getAuthHeaders(),
+  });
   return response.data;
 }
 

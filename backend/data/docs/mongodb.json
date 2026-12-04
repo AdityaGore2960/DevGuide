@@ -1,0 +1,443 @@
+[
+  {
+    "title": "MongoDB Documents and Collections",
+    "slug": "mongodb-documents-collections",
+    "category": "mongodb",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Understand how MongoDB stores JSON-like documents inside collections instead of SQL tables.",
+    "keyPoints": [
+      "A database contains collections; a collection contains documents.",
+      "Documents are BSON/JSON-like objects with flexible fields and an automatic _id.",
+      "Mongoose schemas add structure and validation on top of MongoDB collections."
+    ],
+    "content": "## NoSQL Data Model\n\nUnlike relational databases that split data across rigid tables and rows, MongoDB stores records as JSON-like **documents** inside **collections**. Each document gets a unique `_id` field (an `ObjectId`) automatically.\n\n### Using Mongoose in Node.js\n\nIn a MERN app, Mongoose connects your Express server to MongoDB and lets you define a `Schema` (such as `Doc`, `User`, `Chat`, and `Feedback`). Schemas enforce required fields, default values, enums, and timestamps before data hits the database.",
+    "syntax": "const docSchema = new mongoose.Schema({\n  title: { type: String, required: true },\n  tags: [String]\n}, { timestamps: true });",
+    "examples": [
+      {
+        "title": "Sample Doc Document",
+        "code": "{\n  \"_id\": \"65f1a2b3c4d5e6f7a8b9c0d1\",\n  \"title\": \"CSS Flexbox\",\n  \"slug\": \"css-flexbox\",\n  \"category\": \"css\",\n  \"tags\": [\"css\", \"layout\"]\n}",
+        "output": "Represents a single document stored in the docs collection."
+      },
+      {
+        "title": "Creating a Mongoose Model",
+        "code": "const mongoose = require('mongoose');\nconst User = mongoose.model('User', userSchema);\nmodule.exports = User;",
+        "output": "Creates a User model backed by the 'users' collection."
+      }
+    ],
+    "commonMistakes": [
+      "Confusing collection names (plural, e.g. docs) with model names (singular, e.g. Doc).",
+      "Forgetting { timestamps: true } when you need createdAt and updatedAt.",
+      "Storing plain passwords instead of passwordHash."
+    ],
+    "tags": ["mongodb", "mongoose", "documents", "collections"],
+    "relatedTopics": ["mongodb-schema-design", "mongodb-insert"],
+    "quiz": [
+      {
+        "question": "What is the MongoDB equivalent of a SQL table row?",
+        "options": ["A collection", "A document", "An index", "A schema"],
+        "correctIndex": 1,
+        "explanation": "A collection holds documents, similar to a table holding rows."
+      },
+      {
+        "question": "Which unique field does MongoDB automatically generate on every new document?",
+        "options": ["id", "_id", "uuid", "slug"],
+        "correctIndex": 1,
+        "explanation": "MongoDB assigns a unique _id (ObjectId) to every inserted document."
+      },
+      {
+        "question": "What does { timestamps: true } add to a Mongoose schema?",
+        "options": ["readTimeMinutes", "createdAt and updatedAt", "views", "version"],
+        "correctIndex": 1,
+        "explanation": "Mongoose automatically manages createdAt and updatedAt dates."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Insert",
+    "slug": "mongodb-insert",
+    "category": "mongodb",
+    "group": "CRUD",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Insert single or multiple documents into MongoDB using Mongoose create() and insertMany().",
+    "keyPoints": [
+      "Use Model.create(obj) to validate and insert a single document.",
+      "Use Model.insertMany(array) in seed scripts to insert many docs in one call.",
+      "Unique indexes (like email or slug) reject duplicates with an error."
+    ],
+    "content": "## Adding Data to MongoDB\n\nIn Mongoose, `Model.create(data)` validates the object against your schema and saves it to MongoDB, returning the saved document including its generated `_id`.\n\n### Bulk Inserts for Seeding\n\nWhen seeding 48 documentation topics in `seed.js`, calling `Doc.insertMany(allDocs)` inserts the entire array in a single database round trip—much faster than awaiting `Doc.create()` inside a loop.",
+    "syntax": "const doc = await Doc.create({ title: 'Grid', slug: 'css-grid', category: 'css' });\nawait Doc.insertMany(docsArray);",
+    "examples": [
+      {
+        "title": "Creating One Document",
+        "code": "const newUser = await User.create({\n  name: 'Ada',\n  email: 'ada@example.com',\n  passwordHash: hash\n});",
+        "output": "Inserts and returns the new User document."
+      },
+      {
+        "title": "Bulk Seeding with insertMany",
+        "code": "await Doc.deleteMany({});\nconst inserted = await Doc.insertMany(allDocs);\nconsole.log('Inserted:', inserted.length);",
+        "output": "Clears old docs and inserts all docs in one batch."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting await before Model.create().",
+      "Inserting duplicate unique fields (like slug) without checking or handling the error.",
+      "Passing raw unhashed passwords into User.create()."
+    ],
+    "tags": ["mongodb", "mongoose", "insert", "crud"],
+    "relatedTopics": ["mongodb-find-queries", "mongodb-documents-collections"],
+    "quiz": [
+      {
+        "question": "Which Mongoose method is best for inserting 48 seed documents at once?",
+        "options": ["Doc.find()", "Doc.insertMany()", "Doc.updateOne()", "Doc.aggregate()"],
+        "correctIndex": 1,
+        "explanation": "insertMany() inserts an array of documents in one batch."
+      },
+      {
+        "question": "What happens if you insert a document with a slug that already exists on a unique index?",
+        "options": ["It overwrites the old doc", "MongoDB throws a duplicate key error", "It skips silently", "It renames the slug"],
+        "correctIndex": 1,
+        "explanation": "Unique indexes reject duplicate values."
+      },
+      {
+        "question": "Does Model.create() run Mongoose schema validation?",
+        "options": ["Yes", "No", "Only on strings", "Only in production"],
+        "correctIndex": 0,
+        "explanation": "Model.create() validates fields against the schema before saving."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Find Queries",
+    "slug": "mongodb-find-queries",
+    "category": "mongodb",
+    "group": "CRUD",
+    "order": 3,
+    "difficulty": "beginner",
+    "summary": "Query documents with find(), findOne(), select(), sort(), and limit().",
+    "keyPoints": [
+      "find() returns an array (empty [] if no match); findOne() returns a document or null.",
+      "Use .select('title slug') to return only the fields you need.",
+      "Chain .sort({ order: 1, title: 1 }) and .limit(20) for ordered, bounded results."
+    ],
+    "content": "## Reading Documents\n\nMongoose provides `find()`, `findOne()`, and `findById()` for reading data. Pass a filter object such as `{ category: 'react', status: { $ne: 'draft' } }` to match specific documents.\n\n### Projections and Sorting\n\nFor list endpoints, avoid sending huge `content` fields when you only need `title`, `slug`, and `summary`. Chain `.select('title slug summary')` to shrink payload size, and `.sort({ title: 1 })` (`1` for ascending, `-1` for descending) to order results.",
+    "syntax": "const docs = await Doc.find({ category: 'css' })\n  .select('title slug summary')\n  .sort({ order: 1, title: 1 });",
+    "examples": [
+      {
+        "title": "Finding One Doc by Slug",
+        "code": "const doc = await Doc.findOne({ slug: 'css-flexbox' });\nif (!doc) {\n  return res.status(404).json({ message: 'Doc not found' });\n}",
+        "output": "Returns the matching Doc object or null if not found."
+      },
+      {
+        "title": "Latest 20 Chats",
+        "code": "const chats = await Chat.find({ userId: req.user._id })\n  .sort({ updatedAt: -1 })\n  .limit(20);",
+        "output": "Returns the 20 most recently updated chats for that user."
+      }
+    ],
+    "commonMistakes": [
+      "Checking if (!docs) after Doc.find() — find() returns [], which is truthy!",
+      "Returning passwordHash in User queries instead of using .select('-passwordHash').",
+      "Forgetting .limit() on search or history queries."
+    ],
+    "tags": ["mongodb", "mongoose", "find", "queries"],
+    "relatedTopics": ["mongodb-insert", "mongodb-indexes"],
+    "quiz": [
+      {
+        "question": "What does Doc.find({ category: 'none' }) return when nothing matches?",
+        "options": ["null", "undefined", "[] (an empty array)", "false"],
+        "correctIndex": 2,
+        "explanation": "find() always returns an array; check docs.length === 0 for empty results."
+      },
+      {
+        "question": "How do you sort results newest-first by updatedAt in Mongoose?",
+        "options": [".sort({ updatedAt: 1 })", ".sort({ updatedAt: -1 })", ".order('desc')", ".limit(-1)"],
+        "correctIndex": 1,
+        "explanation": "-1 sorts in descending order (newest first)."
+      },
+      {
+        "question": "How do you exclude passwordHash from a User query?",
+        "options": [".hide('passwordHash')", ".select('-passwordHash')", ".omit('passwordHash')", ".filter('passwordHash')"],
+        "correctIndex": 1,
+        "explanation": "Prefixing a field with '-' in .select() excludes it from the result."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Update",
+    "slug": "mongodb-update",
+    "category": "mongodb",
+    "group": "CRUD",
+    "order": 4,
+    "difficulty": "intermediate",
+    "summary": "Update existing documents with findByIdAndUpdate, $inc, and upsert.",
+    "keyPoints": [
+      "Pass { new: true } to findByIdAndUpdate so it returns the updated document.",
+      "Pass { runValidators: true } so schema rules still run on updates.",
+      "Use $inc for atomic counters (like views) and upsert: true to create-or-update."
+    ],
+    "content": "## Modifying Documents\n\nMongoose offers `findByIdAndUpdate()`, `findOneAndUpdate()`, and `updateOne()`. By default, `findByIdAndUpdate` returns the document *before* the update and skips schema validators—always pass `{ new: true, runValidators: true }`.\n\n### Atomic Operators and Upsert\n\nUse `{ $inc: { views: 1 } }` to increment a view counter safely even when many users open a page at once. Use `{ upsert: true }` in `findOneAndUpdate` (like in DevGuide's feedback controller) to update an existing vote or insert a new one if none exists.",
+    "syntax": "const updated = await Doc.findByIdAndUpdate(id, fields, { new: true, runValidators: true });",
+    "examples": [
+      {
+        "title": "Incrementing Page Views Atomically",
+        "code": "await Doc.updateOne({ _id: doc._id }, { $inc: { views: 1 } });",
+        "output": "Increases the views field by 1 in MongoDB."
+      },
+      {
+        "title": "Upserting User Feedback",
+        "code": "await Feedback.findOneAndUpdate(\n  { docId: docId, userId: userId },\n  { helpful: true, comment: '' },\n  { new: true, upsert: true, runValidators: true }\n);",
+        "output": "Updates existing feedback or creates it if the user has not voted yet."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting { new: true } and receiving the stale pre-update document.",
+      "Forgetting { runValidators: true } and allowing invalid enum values on update.",
+      "Reading views, adding 1 in JS, and saving (race condition) instead of using $inc."
+    ],
+    "tags": ["mongodb", "update", "inc", "upsert"],
+    "relatedTopics": ["mongodb-find-queries", "mongodb-delete"],
+    "quiz": [
+      {
+        "question": "Why pass { new: true } to findByIdAndUpdate?",
+        "options": ["To create a new collection", "To return the updated document instead of the old one", "To enable timestamps", "To skip validation"],
+        "correctIndex": 1,
+        "explanation": "Without { new: true }, Mongoose returns the document as it was before the update."
+      },
+      {
+        "question": "Which MongoDB operator increments a numeric field atomically?",
+        "options": ["$add", "$inc", "$plus", "$set"],
+        "correctIndex": 1,
+        "explanation": "$inc increments a field by the specified amount atomically."
+      },
+      {
+        "question": "What does { upsert: true } do in findOneAndUpdate?",
+        "options": ["Deletes duplicates", "Inserts a new document if no matching document exists", "Sorts results", "Ignores errors"],
+        "correctIndex": 1,
+        "explanation": "upsert = update + insert when no match is found."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Delete",
+    "slug": "mongodb-delete",
+    "category": "mongodb",
+    "group": "CRUD",
+    "order": 5,
+    "difficulty": "beginner",
+    "summary": "Remove documents safely with findByIdAndDelete() and deleteMany().",
+    "keyPoints": [
+      "findByIdAndDelete(id) deletes one document and returns it (or null if missing).",
+      "deleteMany(filter) deletes all documents matching a condition.",
+      "Never call deleteMany({}) in production code outside controlled seed/test scripts."
+    ],
+    "content": "## Removing Documents\n\nTo delete a single doc from an admin endpoint, use `Doc.findByIdAndDelete(req.params.id)`. If it returns `null`, respond with `404 Doc not found`.\n\n### Deleting Multiple Documents\n\nUse `deleteMany({ userId: req.user._id })` when clearing a user's chat history. Always double-check your filter object—an empty `{}` filter deletes every document in the collection, which should only happen in `seed.js` or automated test cleanup.",
+    "syntax": "const deleted = await Doc.findByIdAndDelete(req.params.id);\nif (!deleted) return res.status(404).json({ message: 'Doc not found' });",
+    "examples": [
+      {
+        "title": "Deleting One Doc by ID",
+        "code": "const deleted = await Doc.findByIdAndDelete(req.params.id);\nif (!deleted) {\n  return res.status(404).json({ message: 'Doc not found' });\n}\nres.json({ message: 'Doc deleted' });",
+        "output": "Deletes the doc or returns 404 if it did not exist."
+      },
+      {
+        "title": "Clearing One User's Chat History",
+        "code": "await Chat.deleteMany({ userId: req.user._id });",
+        "output": "Removes only chats belonging to the logged-in user."
+      }
+    ],
+    "commonMistakes": [
+      "Passing an empty filter {} to deleteMany() by mistake.",
+      "Returning 200 OK when findByIdAndDelete returns null.",
+      "Skipping ObjectId validation before calling findByIdAndDelete."
+    ],
+    "tags": ["mongodb", "delete", "crud", "mongoose"],
+    "relatedTopics": ["mongodb-update", "mongodb-find-queries"],
+    "quiz": [
+      {
+        "question": "What does Doc.findByIdAndDelete(id) return if no document has that ID?",
+        "options": ["{}", "null", "[]", "Throws 404"],
+        "correctIndex": 1,
+        "explanation": "It returns null when no matching document is found."
+      },
+      {
+        "question": "What does Chat.deleteMany({}) do?",
+        "options": ["Deletes nothing", "Deletes all documents in the Chat collection", "Deletes the oldest chat", "Drops the database"],
+        "correctIndex": 1,
+        "explanation": "An empty filter matches every document in the collection."
+      },
+      {
+        "question": "How do you delete only the current user's chats?",
+        "options": ["Chat.deleteMany({})", "Chat.deleteMany({ userId: req.user._id })", "Chat.findOneAndDelete()", "Chat.remove()"],
+        "correctIndex": 1,
+        "explanation": "Filtering by userId ensures other users' chats remain untouched."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Indexes",
+    "slug": "mongodb-indexes",
+    "category": "mongodb",
+    "group": "Performance",
+    "order": 6,
+    "difficulty": "intermediate",
+    "summary": "Speed up queries, enforce uniqueness, and power text search with MongoDB indexes.",
+    "keyPoints": [
+      "Unique indexes prevent duplicate slugs, emails, or (docId, userId) votes.",
+      "Text indexes allow $text keyword search across multiple fields.",
+      "Compound indexes enforce rules across combinations of two fields."
+    ],
+    "content": "## Why Indexes Matter\n\nWithout an index, MongoDB must scan every document in a collection to find matches. Indexes store a fast lookup structure for key fields.\n\n### Unique, Compound, and Text Indexes\n\nIn DevGuide, `unique: true` on `User.email` and `Doc.slug` prevents duplicates. `Feedback` uses a compound unique index `{ docId: 1, userId: 1 }` so each user gets one vote per doc. `Doc` defines a text index on `title`, `summary`, `tags`, and `content` to power `$text` search.",
+    "syntax": "feedbackSchema.index({ docId: 1, userId: 1 }, { unique: true });",
+    "examples": [
+      {
+        "title": "Text Index for Search",
+        "code": "docSchema.index({\n  title: 'text',\n  summary: 'text',\n  tags: 'text',\n  content: 'text'\n});",
+        "output": "Enables Doc.find({ $text: { $search: 'promise' } })."
+      },
+      {
+        "title": "Unique Compound Index",
+        "code": "feedbackSchema.index({ docId: 1, userId: 1 }, { unique: true });",
+        "output": "Allows each user to vote once per doc, while voting on many different docs."
+      }
+    ],
+    "commonMistakes": [
+      "Running $text search without defining a text index on the schema.",
+      "Creating indexes on every single field (indexes slow down writes).",
+      "Assuming unique: true is a validator — it is a database index."
+    ],
+    "tags": ["mongodb", "indexes", "text-search", "unique"],
+    "relatedTopics": ["mongodb-find-queries", "mongodb-schema-design"],
+    "quiz": [
+      {
+        "question": "What does feedbackSchema.index({ docId: 1, userId: 1 }, { unique: true }) enforce?",
+        "options": ["Only one feedback total in the DB", "At most one feedback per user per doc", "Users can only vote once ever", "Comments must be unique"],
+        "correctIndex": 1,
+        "explanation": "A unique compound index ensures the (docId, userId) pair cannot repeat."
+      },
+      {
+        "question": "What is required on a Mongoose schema before using $text: { $search: query }?",
+        "options": ["A text index", "An aggregation pipeline", "populate()", "timestamps: true"],
+        "correctIndex": 0,
+        "explanation": "MongoDB requires a text index on the collection for $text queries."
+      },
+      {
+        "question": "What is a trade-off of adding too many indexes?",
+        "options": ["Reads become slower", "Inserts and updates become slower because indexes must also update", "JSON breaks", "Schemas stop validating"],
+        "correctIndex": 1,
+        "explanation": "Every write operation must update all indexes on that collection."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Aggregation Basics",
+    "slug": "mongodb-aggregation-basics",
+    "category": "mongodb",
+    "group": "Performance",
+    "order": 7,
+    "difficulty": "advanced",
+    "summary": "Filter, group, and count documents in stages using the MongoDB aggregation pipeline.",
+    "keyPoints": [
+      "An aggregation pipeline passes documents through an array of stages.",
+      "$match filters documents early; $group summarizes them; $sort orders the output.",
+      "Prefix field names with $ inside $group expressions (e.g. '$category')."
+    ],
+    "content": "## Data Pipelines\n\nWhen you need summaries—such as counting how many published docs exist in each category—MongoDB's `aggregate()` pipeline processes documents through sequential stages.\n\n### Common Stages\n\nStart with `$match` to filter out `draft` docs early. Next, `$group` combines documents by `_id: '$category'` and computes `count: { $sum: 1 }`. Finally, `$sort: { _id: 1 }` orders the categories alphabetically.",
+    "syntax": "const counts = await Doc.aggregate([\n  { $match: { status: { $ne: 'draft' } } },\n  { $group: { _id: '$category', count: { $sum: 1 } } },\n  { $sort: { _id: 1 } }\n]);",
+    "examples": [
+      {
+        "title": "Count Published Docs Per Category",
+        "code": "const counts = await Doc.aggregate([\n  { $match: { status: { $ne: 'draft' } } },\n  { $group: { _id: '$category', count: { $sum: 1 } } }\n]);",
+        "output": "[{ _id: 'css', count: 8 }, { _id: 'html', count: 8 }, ...]"
+      },
+      {
+        "title": "Sort Categories by Highest Count",
+        "code": "const top = await Doc.aggregate([\n  { $group: { _id: '$category', total: { $sum: 1 } } },\n  { $sort: { total: -1 } }\n]);",
+        "output": "Returns categories ordered from highest doc count to lowest."
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting the $ prefix on '$category' inside $group.",
+      "Putting $match after $group when you could filter earlier for speed.",
+      "Expecting Mongoose middleware or .select() to apply inside aggregate()."
+    ],
+    "tags": ["mongodb", "aggregation", "pipeline", "group"],
+    "relatedTopics": ["mongodb-find-queries", "mongodb-indexes"],
+    "quiz": [
+      {
+        "question": "Which aggregation stage filters documents before grouping?",
+        "options": ["$group", "$match", "$sort", "$limit"],
+        "correctIndex": 1,
+        "explanation": "$match filters documents much like find()."
+      },
+      {
+        "question": "In { $group: { _id: '$category', count: { $sum: 1 } } }, why does category have a $ sign?",
+        "options": ["It is a currency value", "It tells MongoDB to read the document's category field", "It is a regex", "It makes the field optional"],
+        "correctIndex": 1,
+        "explanation": "The $ prefix references the value of that field in each document."
+      },
+      {
+        "question": "What does { $sum: 1 } compute inside $group?",
+        "options": ["Adds 1 to the total database size", "Counts the number of documents in each group", "Sums all _id numbers", "Limits to 1 result"],
+        "correctIndex": 1,
+        "explanation": "Adding 1 per document counts how many documents fall into each group."
+      }
+    ]
+  },
+  {
+    "title": "MongoDB Schema Design",
+    "slug": "mongodb-schema-design",
+    "category": "mongodb",
+    "group": "Performance",
+    "order": 8,
+    "difficulty": "intermediate",
+    "summary": "Decide when to embed subdocuments versus referencing another collection by ObjectId.",
+    "keyPoints": [
+      "Embed small, tightly coupled lists (like examples or quiz questions inside Doc).",
+      "Reference separate collections by ObjectId when data grows unbounded (like Feedback or Chat).",
+      "Use .populate() to resolve ObjectId references into full documents when needed."
+    ],
+    "content": "## Embedding vs. Referencing\n\nOne of the most important decisions in MongoDB is whether to **embed** related data inside a document or **reference** it via `ObjectId`.\n\n### Rules of Thumb\n\nEmbed data that belongs only to its parent and stays small—such as `examples`, `commonMistakes`, and `quiz` inside a `Doc`. Reference data that can grow without bound or is shared across entities—such as `Feedback` referencing `docId` and `userId`, or `User.bookmarks` referencing `Doc` IDs (which can be loaded with `.populate('bookmarks')`).",
+    "syntax": "bookmarks: [{ type: mongoose.Schema.Types.ObjectId, ref: 'Doc' }]",
+    "examples": [
+      {
+        "title": "Embedding Examples Inside Doc",
+        "code": "examples: [\n  {\n    title: { type: String },\n    code: { type: String },\n    output: { type: String }\n  }\n]",
+        "output": "Loads doc examples in a single query without joins."
+      },
+      {
+        "title": "Populating Referenced Bookmarks",
+        "code": "const user = await User.findById(req.user._id)\n  .populate('bookmarks', 'title slug category summary');",
+        "output": "Replaces bookmark ObjectIds with the selected Doc fields."
+      }
+    ],
+    "commonMistakes": [
+      "Embedding unbounded arrays (like thousands of feedback comments) inside one Doc.",
+      "Forgetting ref: 'Doc' on an ObjectId field when planning to use populate().",
+      "Over-normalizing small sub-items like 2 examples into a separate collection."
+    ],
+    "tags": ["mongodb", "schema", "populate", "design"],
+    "relatedTopics": ["mongodb-documents-collections", "mongodb-indexes"],
+    "quiz": [
+      {
+        "question": "When is embedding data inside a MongoDB document usually better than referencing?",
+        "options": ["When the list grows to millions of items", "When the sub-items are small, owned by the parent, and read together", "When many users share the item", "Never"],
+        "correctIndex": 1,
+        "explanation": "Small, tightly coupled subdocuments like Doc examples are ideal for embedding."
+      },
+      {
+        "question": "What does .populate('bookmarks') do in Mongoose?",
+        "options": ["Deletes bookmarks", "Replaces ObjectId references with the referenced Doc documents", "Adds default bookmarks", "Sorts bookmarks"],
+        "correctIndex": 1,
+        "explanation": "populate() fetches the referenced documents from the target collection."
+      },
+      {
+        "question": "Why is Feedback stored in its own collection instead of embedded inside Doc?",
+        "options": ["MongoDB cannot embed booleans", "Feedback can grow unboundedly as many users vote", "Mongoose forbids arrays", "Feedback has no timestamps"],
+        "correctIndex": 1,
+        "explanation": "Unbounded user-generated records belong in a separate collection with references."
+      }
+    ]
+  }
+]
+

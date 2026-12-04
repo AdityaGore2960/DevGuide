@@ -60,6 +60,7 @@ function CodeBlock({ code, language }) {
   return (
     <div className="code-block">
       <div className="code-block-header">
+        <span className="code-lang-label">{language || 'code'}</span>
         <button type="button" className="copy-btn" onClick={handleCopyClick}>
           {copied ? 'Copied!' : 'Copy'}
         </button>

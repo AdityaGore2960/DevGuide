@@ -1,16 +1,41 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { searchDocs } from '../api';
 import './SearchBar.css';
 
-// Header search input with debounced live dropdown and Enter-to-search
+// Header search input with debounced live dropdown, "/" shortcut, and Escape-to-close
 function SearchBar() {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [open, setOpen] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const inputRef = useRef(null);
   const navigate = useNavigate();
+
+  // Focus search on "/" (when not in an input) and close dropdown on Escape
+  useEffect(function () {
+    function handleKeyDown(event) {
+      if (event.key === 'Escape') {
+        setOpen(false);
+        return;
+      }
+      if (event.key === '/') {
+        const tag = document.activeElement ? document.activeElement.tagName : '';
+        if (tag !== 'INPUT' && tag !== 'TEXTAREA' && tag !== 'SELECT') {
+          event.preventDefault();
+          if (inputRef.current) {
+            inputRef.current.focus();
+          }
+        }
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown);
+    return function () {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, []);
 
   // Debounce search by 400ms when query has at least 2 characters
   useEffect(function () {
@@ -26,8 +51,8 @@ function SearchBar() {
       setLoading(true);
       setError('');
       try {
-        const data = await searchDocs(trimmed);
-        setResults(data.slice(0, 6));
+        const data = await searchDocs(trimmed, { limit: 6 });
+        setResults((data.results || []).slice(0, 6));
         setOpen(true);
       } catch (err) {
         setError('Search failed.');
@@ -66,9 +91,10 @@ function SearchBar() {
     <div className="search-bar">
       <form onSubmit={handleSearchSubmit}>
         <input
+          ref={inputRef}
           type="text"
           className="search-input"
-          placeholder="Search docs..."
+          placeholder="Search docs... (press /)"
           aria-label="Search documentation"
           value={query}
           onChange={handleSearchChange}
@@ -102,4 +128,3 @@ function SearchBar() {
 }
 
 export default SearchBar;
-

@@ -1,3 +1,4 @@
+const mongoose = require('mongoose');
 const User = require('../models/User');
 const Doc = require('../models/Doc');
 
@@ -5,6 +6,9 @@ const Doc = require('../models/Doc');
 async function toggleProgress(req, res) {
   try {
     const docId = req.params.docId;
+    if (!mongoose.Types.ObjectId.isValid(docId)) {
+      return res.status(400).json({ message: 'Invalid doc ID' });
+    }
     const doc = await Doc.findById(docId);
     if (!doc) {
       return res.status(404).json({ message: 'Doc not found' });

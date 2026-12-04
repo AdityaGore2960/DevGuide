@@ -10,11 +10,18 @@
 .admin-table-wrap {
   width: 100%;
   overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background-color: var(--card);
 }
 
 .admin-table {
   width: 100%;
   border-collapse: collapse;
+}
+
+.admin-table tbody tr:hover {
+  background-color: var(--bg-soft);
 }
 
 .admin-table th,
@@ -38,11 +45,21 @@
 
 .delete-btn {
   background-color: var(--color-danger);
-  color: var(--color-btn-text);
+  color: #FFFFFF;
   border: none;
-  border-radius: 6px;
-  padding: 6px 12px;
-  font-size: 14px;
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
   cursor: pointer;
+}
+
+.admin-pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 16px;
+  gap: 12px;
 }
 

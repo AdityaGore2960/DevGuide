@@ -1,9 +1,9 @@
-# Environment variables and secrets
+# Environment variables
 .env
 .env.*
 !.env.example
 
-# Dependencies
+# Node.js
 node_modules/
 
 # Build files
@@ -11,14 +11,22 @@ dist/
 build/
 
 # Python environments
+langflow-env/
 venv/
 .venv/
+
+# Python cache
 __pycache__/
-*.pyc
+*.py[cod]
 
 # Logs
 *.log
+npm-debug.log*
+
+# Test coverage
+coverage/
 
 # IDE and OS
 .vscode/
 .DS_Store
+Thumbs.db

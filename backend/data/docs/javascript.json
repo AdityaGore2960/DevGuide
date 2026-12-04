@@ -1,0 +1,443 @@
+[
+  {
+    "title": "JS Variables and Types",
+    "slug": "js-variables-types",
+    "category": "javascript",
+    "group": "Fundamentals",
+    "order": 1,
+    "difficulty": "beginner",
+    "summary": "Declare variables with const and let and understand JavaScript's core data types.",
+    "keyPoints": [
+      "Use const by default and let only when a variable needs reassignment.",
+      "Avoid var because it is function-scoped and hoisted.",
+      "Primitive types include string, number, boolean, null, and undefined."
+    ],
+    "content": "## Declaring Variables\n\nModern JavaScript provides `const` and `let` for storing values. Use `const` when the variable binding will not be reassigned, and `let` when it will change (such as a loop counter). Note that `const` prevents reassigning the variable itself, though properties inside a `const` object or array can still be modified.\n\n### Core Data Types\n\nJavaScript values are either primitives (`string`, `number`, `boolean`, `undefined`, `null`) or objects (plain objects `{}` and arrays `[]`). Use `typeof` to inspect a value's type, keeping in mind that `typeof null` historically returns `'object'`.",
+    "syntax": "const siteName = 'DevGuide';\nlet count = 0;\ncount = count + 1;",
+    "examples": [
+      {
+        "title": "Using const and let",
+        "code": "const appName = 'DevGuide';\nlet visits = 1;\nvisits = visits + 1;\nconsole.log(appName, visits);",
+        "output": "DevGuide 2"
+      },
+      {
+        "title": "Checking Types with typeof",
+        "code": "console.log(typeof 'hello');\nconsole.log(typeof 42);\nconsole.log(typeof true);",
+        "output": "string\nnumber\nboolean"
+      }
+    ],
+    "commonMistakes": [
+      "Trying to reassign a const variable and getting a TypeError.",
+      "Using var and accidentally leaking variables outside if/for blocks.",
+      "Using == instead of ===, causing unexpected type coercion."
+    ],
+    "tags": ["javascript", "variables", "const", "let", "types"],
+    "relatedTopics": ["js-functions", "js-objects"],
+    "quiz": [
+      {
+        "question": "Which keyword should you use by default when declaring a variable that won't be reassigned?",
+        "options": ["var", "let", "const", "static"],
+        "correctIndex": 2,
+        "explanation": "const signals that the variable binding will not be reassigned."
+      },
+      {
+        "question": "What does typeof 42 evaluate to?",
+        "options": ["'integer'", "'number'", "'float'", "'numeric'"],
+        "correctIndex": 1,
+        "explanation": "JavaScript has a single 'number' type for both integers and decimals."
+      },
+      {
+        "question": "Which operator compares both value and type without coercion?",
+        "options": ["=", "==", "===", "!="],
+        "correctIndex": 2,
+        "explanation": "=== checks strict equality without converting types."
+      }
+    ]
+  },
+  {
+    "title": "JS Functions",
+    "slug": "js-functions",
+    "category": "javascript",
+    "group": "Fundamentals",
+    "order": 2,
+    "difficulty": "beginner",
+    "summary": "Write reusable blocks of code with function declarations, parameters, and return values.",
+    "keyPoints": [
+      "Functions accept inputs (parameters) and produce an output with return.",
+      "A function without a return statement returns undefined.",
+      "Keep each function focused on one clear job."
+    ],
+    "content": "## Reusable Logic\n\nA function packages a task so you can call it multiple times with different inputs. In JavaScript, you can write named `function` declarations or assign arrow/anonymous functions to variables.\n\n### Parameters and Return Values\n\nParameters act like local variables inside the function. When `return` executes, the function stops immediately and sends that value back to the caller. Any code written after `return` in the same block will not run.",
+    "syntax": "function add(a, b) {\n  return a + b;\n}",
+    "examples": [
+      {
+        "title": "Function with Parameters and Return",
+        "code": "function greet(name) {\n  return 'Hello, ' + name + '!';\n}\n\nconsole.log(greet('Ada'));",
+        "output": "Hello, Ada!"
+      },
+      {
+        "title": "Default Parameter Value",
+        "code": "function calculateTotal(price, tax = 0.1) {\n  return price + price * tax;\n}\n\nconsole.log(calculateTotal(100));",
+        "output": "110"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting the return keyword and getting undefined.",
+      "Confusing console.log (printing) with return (sending a value back).",
+      "Writing code after return and expecting it to execute."
+    ],
+    "tags": ["javascript", "functions", "parameters", "return"],
+    "relatedTopics": ["js-variables-types", "js-arrays-map-filter-reduce"],
+    "quiz": [
+      {
+        "question": "What does a JavaScript function return if it has no return statement?",
+        "options": ["null", "0", "undefined", "false"],
+        "correctIndex": 2,
+        "explanation": "Functions without an explicit return statement return undefined."
+      },
+      {
+        "question": "What happens to code placed right after a return statement in the same block?",
+        "options": ["It runs asynchronously", "It is never executed", "It throws a syntax error", "It runs before return"],
+        "correctIndex": 1,
+        "explanation": "return immediately exits the function."
+      },
+      {
+        "question": "What is the difference between console.log(x) and return x?",
+        "options": ["They are identical", "console.log prints to the console; return sends a value to the caller", "return prints to the screen", "console.log stops the function"],
+        "correctIndex": 1,
+        "explanation": "console.log is for debugging output; return passes a value back to where the function was called."
+      }
+    ]
+  },
+  {
+    "title": "JS Arrays and map/filter/reduce",
+    "slug": "js-arrays-map-filter-reduce",
+    "category": "javascript",
+    "group": "Arrays",
+    "order": 3,
+    "difficulty": "intermediate",
+    "summary": "Transform, filter, and summarize arrays without mutating the original array.",
+    "keyPoints": [
+      "map() transforms every item and returns a new array of the same length.",
+      "filter() keeps only items where the callback returns true.",
+      "reduce() combines all items into a single value like a sum or object."
+    ],
+    "content": "## Non-Mutating Array Methods\n\nIn React and modern JavaScript, you rarely want to mutate an existing array in place. Instead, `map()`, `filter()`, and `reduce()` produce brand-new results from an input array.\n\n### Choosing the Right Method\n\nUse `map()` when you want a 1-to-1 transformation (such as rendering JSX cards from a list of docs). Use `filter()` when you want a smaller subset matching a condition. Use `reduce()` when you want to accumulate an entire array into one total, count, or summary.",
+    "syntax": "const doubled = nums.map(function (n) { return n * 2; });\nconst evens = nums.filter(function (n) { return n % 2 === 0; });",
+    "examples": [
+      {
+        "title": "map() and filter() Together",
+        "code": "const scores = [45, 82, 91, 60];\nconst passed = scores.filter(function (s) { return s >= 70; });\nconst labels = passed.map(function (s) { return s + '%'; });\nconsole.log(labels);",
+        "output": "['82%', '91%']"
+      },
+      {
+        "title": "Summing Numbers with reduce()",
+        "code": "const prices = [10, 20, 5];\nconst total = prices.reduce(function (sum, price) {\n  return sum + price;\n}, 0);\nconsole.log(total);",
+        "output": "35"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting to return a value inside the callback function.",
+      "Using map() when you just want side effects (use a for loop or forEach instead).",
+      "Forgetting the initial value (like 0) in reduce()."
+    ],
+    "tags": ["javascript", "arrays", "map", "filter", "reduce"],
+    "relatedTopics": ["js-functions", "react-lists-keys"],
+    "quiz": [
+      {
+        "question": "Which array method returns a new array containing only items that pass a condition?",
+        "options": ["map()", "filter()", "reduce()", "push()"],
+        "correctIndex": 1,
+        "explanation": "filter() keeps elements for which the callback returns truthy."
+      },
+      {
+        "question": "What does [1, 2, 3].map(n => n * 2) return?",
+        "options": ["6", "[2, 4, 6]", "[1, 2, 3]", "undefined"],
+        "correctIndex": 1,
+        "explanation": "map() transforms each item and returns a new array of the same length."
+      },
+      {
+        "question": "What happens if you forget the return statement inside a map() callback?",
+        "options": ["It skips the item", "The new array is filled with undefined", "It throws an error", "It mutates the original array"],
+        "correctIndex": 1,
+        "explanation": "Without return, the callback returns undefined for every element."
+      }
+    ]
+  },
+  {
+    "title": "JS Objects",
+    "slug": "js-objects",
+    "category": "javascript",
+    "group": "Fundamentals",
+    "order": 4,
+    "difficulty": "beginner",
+    "summary": "Store and read key-value data using objects, destructuring, and spread syntax.",
+    "keyPoints": [
+      "Objects group related properties under named keys.",
+      "Use dot notation (user.name) or bracket notation (user[key]).",
+      "Object destructuring and spread ({ ...user, role: 'admin' }) keep updates clean."
+    ],
+    "content": "## Working with Key-Value Pairs\n\nObjects represent structured entities such as a user profile or a documentation topic. You can read properties with dot notation (`doc.title`) when you know the key name, or bracket notation (`doc[field]`) when the key name is stored in a variable.\n\n### Destructuring and Copying\n\nDestructuring extracts properties into variables (`const { title, slug } = doc`). When updating state in React, use object spread (`{ ...user, name: 'Ada' }`) to create a shallow copy instead of mutating the original object.",
+    "syntax": "const user = { name: 'Ada', role: 'user' };\nconst { name } = user;\nconst updated = { ...user, role: 'admin' };",
+    "examples": [
+      {
+        "title": "Reading and Destructuring",
+        "code": "const doc = { title: 'Promises', category: 'javascript' };\nconst { title, category } = doc;\nconsole.log(title + ' (' + category + ')');",
+        "output": "Promises (javascript)"
+      },
+      {
+        "title": "Copying with Spread",
+        "code": "const form = { title: 'Grid', status: 'draft' };\nconst published = { ...form, status: 'published' };\nconsole.log(published);",
+        "output": "{ title: 'Grid', status: 'published' }"
+      }
+    ],
+    "commonMistakes": [
+      "Using obj.keyName when keyName is a variable (use obj[keyName] instead).",
+      "Mutating an object directly in React state instead of copying it.",
+      "Accessing a nested property on undefined without checking first."
+    ],
+    "tags": ["javascript", "objects", "destructuring", "spread"],
+    "relatedTopics": ["js-variables-types", "react-usestate"],
+    "quiz": [
+      {
+        "question": "How do you access a property whose name is stored in a variable called field?",
+        "options": ["obj.field", "obj[field]", "obj->field", "obj(field)"],
+        "correctIndex": 1,
+        "explanation": "Bracket notation evaluates the variable's value as the property key."
+      },
+      {
+        "question": "What does const { title } = doc do?",
+        "options": ["Deletes title from doc", "Creates a variable title from doc.title", "Converts doc to an array", "Clones doc"],
+        "correctIndex": 1,
+        "explanation": "Object destructuring extracts the matching property into a local variable."
+      },
+      {
+        "question": "How do you create a shallow copy of obj with updated status?",
+        "options": ["{ ...obj, status: 'done' }", "obj.copy()", "obj + { status: 'done' }", "Object.split(obj)"],
+        "correctIndex": 0,
+        "explanation": "Object spread copies own enumerable properties into a new object."
+      }
+    ]
+  },
+  {
+    "title": "JS Promises",
+    "slug": "js-promises",
+    "category": "javascript",
+    "group": "Async",
+    "order": 5,
+    "difficulty": "intermediate",
+    "summary": "Represent and handle asynchronous results using Promises with then and catch.",
+    "keyPoints": [
+      "A Promise has three states: pending, fulfilled, or rejected.",
+      ".then() runs when a Promise succeeds; .catch() runs when it fails.",
+      "Always handle rejections so errors do not go unnoticed."
+    ],
+    "content": "## Asynchronous Values\n\nNetwork requests, database queries, and timers do not finish instantly. A Promise is an object representing the eventual completion or failure of an asynchronous task.\n\n### States and Chaining\n\nEvery Promise starts as `pending`, then settles as either `fulfilled` (with a value) or `rejected` (with an error). You can attach `.then()` to handle success and `.catch()` to handle errors, or use `Promise.all()` to wait for several independent Promises at once.",
+    "syntax": "fetchData()\n  .then(function (data) { console.log(data); })\n  .catch(function (err) { console.error(err); });",
+    "examples": [
+      {
+        "title": "Creating and Resolving a Promise",
+        "code": "function delay(ms) {\n  return new Promise(function (resolve) {\n    setTimeout(function () {\n      resolve('Finished!');\n    }, ms);\n  });\n}\n\ndelay(500).then(function (msg) {\n  console.log(msg);\n});",
+        "output": "Logs 'Finished!' after 500ms."
+      },
+      {
+        "title": "Handling a Rejected Promise",
+        "code": "Promise.reject(new Error('Network failed'))\n  .catch(function (err) {\n    console.log('Caught:', err.message);\n  });",
+        "output": "Caught: Network failed"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting .catch() and leaving unhandled promise rejections.",
+      "Expecting a Promise to return its value synchronously.",
+      "Nesting .then() inside .then() instead of chaining or using async/await."
+    ],
+    "tags": ["javascript", "promises", "async", "callbacks"],
+    "relatedTopics": ["js-async-await", "js-error-handling"],
+    "quiz": [
+      {
+        "question": "What are the three possible states of a JavaScript Promise?",
+        "options": ["start, middle, end", "pending, fulfilled, rejected", "open, closed, error", "loading, done, empty"],
+        "correctIndex": 1,
+        "explanation": "A Promise starts pending and settles as fulfilled or rejected."
+      },
+      {
+        "question": "Which method handles a rejected Promise?",
+        "options": [".then()", ".catch()", ".error()", ".fail()"],
+        "correctIndex": 1,
+        "explanation": ".catch() runs when a Promise rejects."
+      },
+      {
+        "question": "What does Promise.all([p1, p2]) do?",
+        "options": ["Runs one after another", "Waits for all Promises to fulfill or rejects if any fails", "Cancels p2", "Returns only p1"],
+        "correctIndex": 1,
+        "explanation": "Promise.all resolves with an array of results once every Promise fulfills."
+      }
+    ]
+  },
+  {
+    "title": "JS async/await",
+    "slug": "js-async-await",
+    "category": "javascript",
+    "group": "Async",
+    "order": 6,
+    "difficulty": "intermediate",
+    "summary": "Write readable asynchronous code using async functions, await, and try/catch.",
+    "keyPoints": [
+      "An async function always returns a Promise.",
+      "await pauses inside that async function until the Promise settles.",
+      "Wrap await calls in try/catch to handle errors cleanly."
+    ],
+    "content": "## Cleaner Async Code\n\n`async` and `await` are built on top of Promises, letting you write asynchronous logic that reads like top-to-bottom synchronous code.\n\n### Error Handling with `try/catch`\n\nMarking a function `async` allows you to use `await` inside it. If an awaited Promise rejects, JavaScript jumps directly to the `catch` block—just like a synchronous exception. Use a `finally` block to turn off loading spinners regardless of success or failure.",
+    "syntax": "async function loadUser() {\n  try {\n    const data = await getMe();\n    console.log(data);\n  } catch (err) {\n    console.error(err);\n  }\n}",
+    "examples": [
+      {
+        "title": "Awaiting an Async Function",
+        "code": "async function getGreeting() {\n  return 'Hello from async!';\n}\n\nasync function run() {\n  const text = await getGreeting();\n  console.log(text);\n}\nrun();",
+        "output": "Hello from async!"
+      },
+      {
+        "title": "Using try/catch/finally",
+        "code": "async function fetchItem() {\n  try {\n    throw new Error('Not found');\n  } catch (err) {\n    console.log('Error:', err.message);\n  } finally {\n    console.log('Cleanup done');\n  }\n}\nfetchItem();",
+        "output": "Error: Not found\nCleanup done"
+      }
+    ],
+    "commonMistakes": [
+      "Forgetting await and getting a Promise object instead of the resolved value.",
+      "Using await inside a regular (non-async) function.",
+      "Omitting try/catch around await calls."
+    ],
+    "tags": ["javascript", "async", "await", "promises"],
+    "relatedTopics": ["js-promises", "react-useeffect"],
+    "quiz": [
+      {
+        "question": "What does an async function always return?",
+        "options": ["A string", "A Promise", "undefined", "An array"],
+        "correctIndex": 1,
+        "explanation": "Every async function wraps its return value in a Promise."
+      },
+      {
+        "question": "How do you catch errors from an awaited Promise?",
+        "options": ["if/else", "try/catch", "switch", "return null"],
+        "correctIndex": 1,
+        "explanation": "A rejected awaited Promise throws inside the try block and is caught by catch."
+      },
+      {
+        "question": "Where can the await keyword be used (outside top-level modules)?",
+        "options": ["Inside any function", "Only inside an async function", "Only in loops", "Only in CSS"],
+        "correctIndex": 1,
+        "explanation": "await requires the enclosing function to be marked async."
+      }
+    ]
+  },
+  {
+    "title": "JS DOM Basics",
+    "slug": "js-dom-basics",
+    "category": "javascript",
+    "group": "Browser",
+    "order": 7,
+    "difficulty": "beginner",
+    "summary": "Select HTML elements, update text, and respond to user events in the browser DOM.",
+    "keyPoints": [
+      "querySelector finds the first element matching a CSS selector.",
+      "Use textContent (not innerHTML) when inserting untrusted text.",
+      "addEventListener attaches click, input, or submit handlers."
+    ],
+    "content": "## The Document Object Model\n\nWhen a browser loads an HTML page, it creates a tree of objects called the DOM (`document`). Vanilla JavaScript interacts with the page by selecting nodes, changing their text or attributes, and listening for events.\n\n### Safe Text Updates\n\nPrefer `element.textContent = value` over `innerHTML` whenever displaying user input, because `textContent` treats HTML tags as harmless plain text. Even in React apps, understanding DOM basics helps when using APIs like `document.title` or `document.documentElement.setAttribute()`.",
+    "syntax": "const btn = document.querySelector('.btn');\nbtn.addEventListener('click', function () {\n  document.title = 'Clicked!';\n});",
+    "examples": [
+      {
+        "title": "Updating Text Safely",
+        "code": "const heading = document.querySelector('h1');\nheading.textContent = 'DevGuide Docs';",
+        "output": "Changes the first h1 element's text to 'DevGuide Docs'."
+      },
+      {
+        "title": "Setting a Theme Attribute",
+        "code": "document.documentElement.setAttribute('data-theme', 'dark');",
+        "output": "Adds data-theme='dark' to the <html> element."
+      }
+    ],
+    "commonMistakes": [
+      "Using innerHTML with user-provided text (XSS risk).",
+      "Running querySelector before the DOM element exists.",
+      "Forgetting that querySelector returns null if nothing matches."
+    ],
+    "tags": ["javascript", "dom", "events", "browser"],
+    "relatedTopics": ["html-document-structure", "react-useeffect"],
+    "quiz": [
+      {
+        "question": "Which property safely sets plain text inside a DOM element without parsing HTML?",
+        "options": ["innerHTML", "textContent", "outerHTML", "value"],
+        "correctIndex": 1,
+        "explanation": "textContent inserts raw text without executing HTML or script tags."
+      },
+      {
+        "question": "What does document.querySelector('.missing') return if no element matches?",
+        "options": ["undefined", "[]", "null", "Throws an error"],
+        "correctIndex": 2,
+        "explanation": "querySelector returns null when no matching element is found."
+      },
+      {
+        "question": "Which method attaches a click handler to a DOM element?",
+        "options": ["onEvent()", "addEventListener('click', fn)", "listen('click')", "attach()"],
+        "correctIndex": 1,
+        "explanation": "addEventListener registers an event handler on a DOM node."
+      }
+    ]
+  },
+  {
+    "title": "JS Error Handling",
+    "slug": "js-error-handling",
+    "category": "javascript",
+    "group": "Fundamentals",
+    "order": 8,
+    "difficulty": "intermediate",
+    "summary": "Catch runtime errors gracefully using try/catch and throw clear Error objects.",
+    "keyPoints": [
+      "Wrap risky operations like JSON.parse in try/catch.",
+      "Throw new Error('message') rather than throwing plain strings.",
+      "Show friendly messages to users instead of crashing the app."
+    ],
+    "content": "## Handling Unexpected Failures\n\nOperations like `JSON.parse()` on corrupted `localStorage` data or failed network calls can throw exceptions. Without a `try/catch` block, an uncaught error can crash a Node.js process or break a React render.\n\n### Practical `try/catch` Patterns\n\nKeep `try` blocks focused on the code that might fail, and handle the error cleanly in `catch`. On a server, log the technical error for debugging and send a clear JSON message like `{\"message\": \"Invalid input\"}` to the client.",
+    "syntax": "try {\n  const data = JSON.parse(raw);\n} catch (err) {\n  console.error('Invalid JSON:', err.message);\n}",
+    "examples": [
+      {
+        "title": "Safe JSON.parse",
+        "code": "function parseSafe(text) {\n  try {\n    return JSON.parse(text);\n  } catch (err) {\n    return [];\n  }\n}\n\nconsole.log(parseSafe('not json'));",
+        "output": "[]"
+      },
+      {
+        "title": "Throwing a Validation Error",
+        "code": "function divide(a, b) {\n  if (b === 0) {\n    throw new Error('Cannot divide by zero');\n  }\n  return a / b;\n}\n\ntry {\n  divide(10, 0);\n} catch (err) {\n  console.log(err.message);\n}",
+        "output": "Cannot divide by zero"
+      }
+    ],
+    "commonMistakes": [
+      "Leaving catch (err) {} completely empty so errors disappear silently.",
+      "Throwing strings instead of new Error('...').",
+      "Forgetting that try/catch around a non-awaited Promise will not catch rejections."
+    ],
+    "tags": ["javascript", "errors", "try-catch", "debugging"],
+    "relatedTopics": ["js-async-await", "nodejs-error-handling"],
+    "quiz": [
+      {
+        "question": "Why should you wrap JSON.parse(localStorage.getItem('x')) in try/catch?",
+        "options": ["JSON.parse is async", "Corrupted JSON throws a SyntaxError", "localStorage only stores numbers", "It speeds up parsing"],
+        "correctIndex": 1,
+        "explanation": "JSON.parse throws a SyntaxError if the string is not valid JSON."
+      },
+      {
+        "question": "What should you pass to throw?",
+        "options": ["new Error('message')", "A boolean", "undefined", "A number"],
+        "correctIndex": 0,
+        "explanation": "Error objects include a .message and stack trace for debugging."
+      },
+      {
+        "question": "When does a finally block execute?",
+        "options": ["Only when an error occurs", "Only when try succeeds", "Always, whether try succeeded or threw", "Never"],
+        "correctIndex": 2,
+        "explanation": "finally always runs after try and catch finish."
+      }
+    ]
+  }
+]
+
